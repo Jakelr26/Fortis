@@ -73,8 +73,11 @@ if ($LASTEXITCODE -ne 0) {
     }
 
     if (Test-Path "$venvPy") {
-        & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null | Out-Null
-        $LASTEXITCODE = 0
+        if (Test-LlamaImport){      # Change added - using above function to check is llama is installed
+            Write-Host "[Added Note]    llama_cpp_ is installed, uninstalling it to reinstall clean"
+            & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null | Out-Null
+            $LASTEXITCODE = 0
+        }
     }
 
     if ($hasNvidia) {

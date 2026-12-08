@@ -1,0 +1,19 @@
+###########################################################################################################
+
+- Issue 
+  [..] Installing the local AI engine (llama.cpp, ~200 MB)...
+python.exe : WARNING: Skipping llama_cpp_python as it is not installed.
+At C:\Users\jake\OneDrive\Documents\COMP_3010_local\Fortis\setup.ps1:76 char:9
++         & $venvPy -m pip uninstall --disable-pip-version-check --yes  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Skippi... not installed.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+llama_cpp_python is not installed but it is trying to re-install casuign issue 
+- resolution: 
+The issue resolves to .4 of setup, where its trying to uninstall llama_cpp_python, 
+but the issue is that its not already installed, so cant uninstall, so I implement 
+a way to check for installation first, I added the function “Test-LlamaImport” on 
+line 70, and it has fixed this issue, and went to run onwards
+
+###########################################################################################################
