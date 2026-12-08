@@ -9,6 +9,9 @@ function Invoke-Native {
     try { & $Command } finally { $ErrorActionPreference = $prev }
 }
 
+$useGPUFirst = $true  # Set this to $true to prioritize GPU, $false to prioritize CPU
+
+
 Write-Host ""
 Write-Host "  Fortis - Cybersecurity Advisor : setup" -ForegroundColor Cyan
 Write-Host "  ----------------------------------------" -ForegroundColor DarkGray
@@ -56,53 +59,66 @@ if ($LASTEXITCODE -ne 0) {
 # 4. llama-cpp-python: prebuilt CUDA wheel if GPU, else prebuilt CPU wheel
 #    (never builds from source - that needs MSVC/CMake which we can't assume)
 $marker = Join-Path $PSScriptRoot ".llama-cuda-ok"
-$haveLlama = Invoke-Native { & $venvPy -c "import llama_cpp" 2>$null }
-if ($LASTEXITCODE -ne 0) {
-    $hasNvidia = $false
-    try {
-        $smi = Get-Command nvidia-smi -ErrorAction SilentlyContinue
-        if ($smi) { & nvidia-smi -L | Out-Null; if ($LASTEXITCODE -eq 0) { $hasNvidia = $true } }
-    } catch {}
+$dllHook = "import os, site; [os.add_dll_directory(os.path.join(p, 'nvidia', d, 'bin')) for p in site.getsitepackages() if os.path.isdir(os.path.join(p, 'nvidia')) for d in os.listdir(os.path.join(p, 'nvidia')) if os.path.isdir(os.path.join(p, 'nvidia', d, 'bin'))]"
+function Test-LlamaImport { #added lots of dependencies to ensure all pckgs are installed. 
+    $code = "$dllHook; import llama_cpp"
+    Invoke-Native { & $venvPy -c $code 2>&1 } | Out-Null
+    return ($LASTEXITCODE -eq 0)
+}
+function Test-LlamaGPU{
+    $code = "$dllHook; import llama_cpp, sys; sys.exit(0 if llama_cpp.llama_supports_gpu_offload() else 1)"
+    Invoke-Native { & $venvPy -c $code 2>&1 } | Out-Null
+    return ($LASTEXITCODE -eq 0)
+}
+$hasNvidia = $false
+try {
+    $smi = Get-Command nvidia-smi -ErrorAction SilentlyContinue
+    if ($smi) {
+        & nvidia-smi -L 2>&1 | Out-Null
+        if ($LASTEXITCODE -eq 0) { $hasNvidia = $true } 
+    }
+}
+catch {}
+
+$needsInstall = (-not (Test-LlamaImport)) -or ($hasNvidia -and -not (Test-LlamaGpu))
+
+if ($needsInstall) {
 
     Write-Host "  [..] Installing the local AI engine (llama.cpp, ~200 MB)..."
     $ok = $false
 
-    function Test-LlamaImport {
-        Invoke-Native { & $venvPy -c "import llama_cpp" 2>$null } | Out-Null
-        return ($LASTEXITCODE -eq 0)
-    }
-
-    if (Test-Path "$venvPy") {
-        if (Test-LlamaImport){      # Change added - using above function to check is llama is installed
-            Write-Host "[Added Note]    llama_cpp_ is installed, uninstalling it to reinstall clean"
-            & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null | Out-Null
-            $LASTEXITCODE = 0
-        }
-    }
+    # if (Test-Path "$venvPy") {
+    #     if (Test-LlamaImport){      # Change added - using above variable to check is llama is installed
+    #         Write-Host "[Added Note]    llama-cpp-python is installed, uninstalling it to reinstall clean"
+    #         & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python 2>$null | Out-Null
+    #         $LASTEXITCODE = 0
+    #     }
+    # }
 
     if ($hasNvidia) {
         Write-Host "       NVIDIA GPU detected - trying the CUDA wheel first..."
-        & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
-        if ((Test-LlamaImport)) { $ok = $true }
-        if ($ok) {
+        Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python } | Out-Null
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 } | Out-Null
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: "llama-cpp-python==0.3.37" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 } | Out-Null
+        if (Test-LlamaGPU) {
+            $ok = $true
             New-Item -ItemType File -Path $marker -Force | Out-Null
             Write-Host "  [ok] Engine installed (GPU-accelerated)"
         } else {
             Write-Host "       CUDA wheel failed to install or import - cleaning up and trying the CPU wheel..."
-            & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null | Out-Null
-            $LASTEXITCODE = 0
+            Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python } | Out-Null
         }
     }
     if (-not $ok) {
         Write-Host "       Trying the prebuilt CPU wheel (llama.cpp CPU index)..."
-        & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-        if ((Test-LlamaImport)) { $ok = $true }
-        if ($ok) {
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: "llama-cpp-python==0.3.36" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu } | Out-Null
+        if ((Test-LlamaImport)) { 
+            $ok = $true 
+            if (Test-Path $marker) { Remove-Item $marker -Force }
             Write-Host "  [ok] Engine installed (CPU)"
         } else {
             Write-Host "       CPU wheel unavailable - cleaning up and trying PyPI (may build from source)..."
-            & $venvPy -m pip uninstall --disable-pip-version-check --yes llama_cpp_python 2>$null | Out-Null
-            $LASTEXITCODE = 0
+            Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python } | Out-Null
         }
     }
     if (-not $ok) {

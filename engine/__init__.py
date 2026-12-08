@@ -15,9 +15,19 @@ module never loads llama-cpp-python or any weights.
 """
 import os
 from typing import AsyncIterator, List, Dict
+import site
+import sys
 
 _ACTIVE_BACKEND: str = os.getenv("FORTIS_LLM_BACKEND", "auto")  # auto | llama | stub
 
+if sys.platform == "win32" and hasattr(os, "add_dll_directory"):
+    for pkg_dir in site.getsitepackages():
+        nvidia_root = os.path.join(pkg_dir, "nvidia")
+        if os.path.isdir(nvidia_root):
+            for subdir in os.listdir(nvidia_root):
+                bin_path = os.path.join(nvidia_root, subdir, "bin")
+                if os.path.isdir(bin_path):
+                    os.add_dll_directory(bin_path)
 
 def set_backend(name: str) -> None:
     """Forces a backend. Used by tests ('stub') and the desktop launcher."""

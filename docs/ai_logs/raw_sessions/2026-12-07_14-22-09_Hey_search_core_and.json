@@ -1,0 +1,203 @@
+{
+  "sessionId": "d4facced-9a7f-4622-a714-1f920995a3a8",
+  "title": "Hey search /core and server/ folders and list the main python files ",
+  "workspaceDirectory": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis",
+  "history": [
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hey search /core and server/ folders and list the main python files "
+          }
+        ],
+        "id": "f7edf3e7-76d8-41c4-9915-cb037347b8da"
+      },
+      "contextItems": [
+        {
+          "description": "OSAI_setup/configforcontrinue.yaml",
+          "content": "The following file is currently open. Don't reference it if it's not relevant to the user's message:\n\n```Documentation_and_planning/Setup_and_Screenshots/OSAI_setup/configforcontrinue.yaml\n# This was found by research across many different sites and blogs \r\nname: Fortis Local Assistant\r\nversion: 1.0.0\r\nschema: v1\r\n\r\nmodels:\r\n  - name: Qwen 2.5 Coder 7B\r\n    provider: ollama\r\n    model: qwen2.5-coder:7b\r\n    roles:\r\n      - chat\r\n      - edit\r\n      - apply\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Qwen 3.5 9B\r\n    provider: ollama\r\n    model: qwen3.5:9b\r\n    roles:\r\n      - chat\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Nomic Embed\r\n    provider: ollama\r\n    model: nomic-embed-text\r\n    roles:\r\n      - embed\r\n\r\ncontext:\r\n  - provider: code\r\n  - provider: docs\r\n  - provider: diff\r\n  - provider: terminal\r\n  - provider: problems\r\n  - provider: folder\r\n  - provider: tree\r\n  - provider: repo-map\r\n  - provider: codebase\n```",
+          "name": "Active file: configforcontrinue.yaml",
+          "uri": {
+            "type": "file",
+            "value": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis/Documentation_and_planning/Setup_and_Screenshots/OSAI_setup/configforcontrinue.yaml"
+          },
+          "id": {
+            "providerTitle": "file",
+            "itemId": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis/Documentation_and_planning/Setup_and_Screenshots/OSAI_setup/configforcontrinue.yaml"
+          }
+        }
+      ],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hey search /core and server/ folders and list the main python files "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "fbf22df0-ee6e-409c-9593-335197a7560c",
+        "role": "assistant",
+        "content": "```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```"
+      },
+      "contextItems": [],
+      "isGatheringContext": false,
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in agent mode.\n\n  If you need to use multiple tools, you can call multiple read-only tools simultaneously.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n\nFor larger codeblocks (>20 lines), use brief language-appropriate placeholders for unmodified sections, e.g. '// ... existing code ...'\n\nHowever, only output codeblocks for suggestion and demonstration purposes, for example, when enumerating multiple hypothetical options. For implementing changes, use the edit tools.\n\n</important_rules>\n\n<user>\nThe following file is currently open. Don't reference it if it's not relevant to the user's message:\n\n```Documentation_and_planning/Setup_and_Screenshots/OSAI_setup/configforcontrinue.yaml\n# This was found by research across many different sites and blogs \r\nname: Fortis Local Assistant\r\nversion: 1.0.0\r\nschema: v1\r\n\r\nmodels:\r\n  - name: Qwen 2.5 Coder 7B\r\n    provider: ollama\r\n    model: qwen2.5-coder:7b\r\n    roles:\r\n      - chat\r\n      - edit\r\n      - apply\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Qwen 3.5 9B\r\n    provider: ollama\r\n    model: qwen3.5:9b\r\n    roles:\r\n      - chat\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Nomic Embed\r\n    provider: ollama\r\n    model: nomic-embed-text\r\n    roles:\r\n      - embed\r\n\r\ncontext:\r\n  - provider: code\r\n  - provider: docs\r\n  - provider: diff\r\n  - provider: terminal\r\n  - provider: problems\r\n  - provider: folder\r\n  - provider: tree\r\n  - provider: repo-map\r\n  - provider: codebase\n```\n\nHey search /core and server/ folders and list the main python files \n\n",
+          "completion": "<assistant>\n```\n\n<assistant>\njson\n\n<assistant>\n\n\n\n<assistant>\n{\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\nname\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nfile\n\n<assistant>\n_glob\n\n<assistant>\n_search\n\n<assistant>\n\",\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\narguments\n\n<assistant>\n\":\n\n<assistant>\n {\n\n\n<assistant>\n   \n\n<assistant>\n \"\n\n<assistant>\npattern\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\ncore\n\n<assistant>\n/**/*.\n\n<assistant>\npy\n\n<assistant>\n|\n\n<assistant>\nserver\n\n<assistant>\n/**/*.\n\n<assistant>\npy\n\n<assistant>\n\"\n\n\n<assistant>\n \n\n<assistant>\n }\n\n\n<assistant>\n}\n\n\n<assistant>\n```\n\n<assistant>\n\n\n"
+        }
+      ]
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hey search /core and server/ folders and list the main python files "
+          }
+        ],
+        "id": "c828677d-f68d-4a33-b87f-0719a1799c99"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hey search /core and server/ folders and list the main python files "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "9a9c66db-83b1-4782-8e69-1124b605d746",
+        "role": "assistant",
+        "content": "```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```"
+      },
+      "contextItems": [],
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in agent mode.\n\n  If you need to use multiple tools, you can call multiple read-only tools simultaneously.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n\nFor larger codeblocks (>20 lines), use brief language-appropriate placeholders for unmodified sections, e.g. '// ... existing code ...'\n\nHowever, only output codeblocks for suggestion and demonstration purposes, for example, when enumerating multiple hypothetical options. For implementing changes, use the edit tools.\n\n</important_rules>\n\n<user>\nThe following file is currently open. Don't reference it if it's not relevant to the user's message:\n\n```Documentation_and_planning/Setup_and_Screenshots/OSAI_setup/configforcontrinue.yaml\n# This was found by research across many different sites and blogs \r\nname: Fortis Local Assistant\r\nversion: 1.0.0\r\nschema: v1\r\n\r\nmodels:\r\n  - name: Qwen 2.5 Coder 7B\r\n    provider: ollama\r\n    model: qwen2.5-coder:7b\r\n    roles:\r\n      - chat\r\n      - edit\r\n      - apply\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Qwen 3.5 9B\r\n    provider: ollama\r\n    model: qwen3.5:9b\r\n    roles:\r\n      - chat\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Nomic Embed\r\n    provider: ollama\r\n    model: nomic-embed-text\r\n    roles:\r\n      - embed\r\n\r\ncontext:\r\n  - provider: code\r\n  - provider: docs\r\n  - provider: diff\r\n  - provider: terminal\r\n  - provider: problems\r\n  - provider: folder\r\n  - provider: tree\r\n  - provider: repo-map\r\n  - provider: codebase\n```\n\nHey search /core and server/ folders and list the main python files \n\n<assistant>\n```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```\n\n<user>\nHey search /core and server/ folders and list the main python files \n\n",
+          "completion": "<assistant>\n```\n\n<assistant>\njson\n\n<assistant>\n\n\n\n<assistant>\n{\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\nname\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nfile\n\n<assistant>\n_glob\n\n<assistant>\n_search\n\n<assistant>\n\",\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\narguments\n\n<assistant>\n\":\n\n<assistant>\n {\n\n\n<assistant>\n   \n\n<assistant>\n \"\n\n<assistant>\npattern\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\ncore\n\n<assistant>\n/**/*.\n\n<assistant>\npy\n\n<assistant>\n|\n\n<assistant>\nserver\n\n<assistant>\n/**/*.\n\n<assistant>\npy\n\n<assistant>\n\"\n\n\n<assistant>\n \n\n<assistant>\n }\n\n\n<assistant>\n}\n\n\n<assistant>\n```\n\n<assistant>\n\n\n"
+        }
+      ],
+      "isGatheringContext": false
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hey search /core and server/ folders and list the main python files "
+          }
+        ],
+        "id": "3b458aab-42ae-4764-bee5-44de15e382eb"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hey search /core and server/ folders and list the main python files "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "76c76e54-a504-4524-9986-20b0553b90a8",
+        "role": "assistant",
+        "content": "```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```"
+      },
+      "contextItems": [],
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in agent mode.\n\n  If you need to use multiple tools, you can call multiple read-only tools simultaneously.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n\nFor larger codeblocks (>20 lines), use brief language-appropriate placeholders for unmodified sections, e.g. '// ... existing code ...'\n\nHowever, only output codeblocks for suggestion and demonstration purposes, for example, when enumerating multiple hypothetical options. For implementing changes, use the edit tools.\n\n</important_rules>\n\n<user>\nThe following file is currently open. Don't reference it if it's not relevant to the user's message:\n\n```Documentation_and_planning/Setup_and_Screenshots/OSAI_setup/configforcontrinue.yaml\n# This was found by research across many different sites and blogs \r\nname: Fortis Local Assistant\r\nversion: 1.0.0\r\nschema: v1\r\n\r\nmodels:\r\n  - name: Qwen 2.5 Coder 7B\r\n    provider: ollama\r\n    model: qwen2.5-coder:7b\r\n    roles:\r\n      - chat\r\n      - edit\r\n      - apply\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Qwen 3.5 9B\r\n    provider: ollama\r\n    model: qwen3.5:9b\r\n    roles:\r\n      - chat\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Nomic Embed\r\n    provider: ollama\r\n    model: nomic-embed-text\r\n    roles:\r\n      - embed\r\n\r\ncontext:\r\n  - provider: code\r\n  - provider: docs\r\n  - provider: diff\r\n  - provider: terminal\r\n  - provider: problems\r\n  - provider: folder\r\n  - provider: tree\r\n  - provider: repo-map\r\n  - provider: codebase\n```\n\nHey search /core and server/ folders and list the main python files \n\n<assistant>\n```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```\n\n<user>\nHey search /core and server/ folders and list the main python files \n\n<assistant>\n```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```\n\n<user>\nHey search /core and server/ folders and list the main python files \n\n",
+          "completion": "<assistant>\n```\n\n<assistant>\njson\n\n<assistant>\n\n\n\n<assistant>\n{\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\nname\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nfile\n\n<assistant>\n_glob\n\n<assistant>\n_search\n\n<assistant>\n\",\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\narguments\n\n<assistant>\n\":\n\n<assistant>\n {\n\n\n<assistant>\n   \n\n<assistant>\n \"\n\n<assistant>\npattern\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\ncore\n\n<assistant>\n/**/*.\n\n<assistant>\npy\n\n<assistant>\n|\n\n<assistant>\nserver\n\n<assistant>\n/**/*.\n\n<assistant>\npy\n\n<assistant>\n\"\n\n\n<assistant>\n \n\n<assistant>\n }\n\n\n<assistant>\n}\n\n\n<assistant>\n```\n\n<assistant>\n\n\n"
+        }
+      ],
+      "isGatheringContext": false
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hey search /core and server/ folders and list the main python files "
+          }
+        ],
+        "id": "071717ae-c494-4f4b-ab91-46e1fbd412c2"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hey search /core and server/ folders and list the main python files "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "ed1b8219-7b4f-4413-ba36-06aca8c2c23c",
+        "role": "assistant",
+        "content": "```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```"
+      },
+      "contextItems": [],
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in agent mode.\n\n  If you need to use multiple tools, you can call multiple read-only tools simultaneously.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n\nFor larger codeblocks (>20 lines), use brief language-appropriate placeholders for unmodified sections, e.g. '// ... existing code ...'\n\nHowever, only output codeblocks for suggestion and demonstration purposes, for example, when enumerating multiple hypothetical options. For implementing changes, use the edit tools.\n\n</important_rules>\n\n<user>\nThe following file is currently open. Don't reference it if it's not relevant to the user's message:\n\n```Documentation_and_planning/Setup_and_Screenshots/OSAI_setup/configforcontrinue.yaml\n# This was found by research across many different sites and blogs \r\nname: Fortis Local Assistant\r\nversion: 1.0.0\r\nschema: v1\r\n\r\nmodels:\r\n  - name: Qwen 2.5 Coder 7B\r\n    provider: ollama\r\n    model: qwen2.5-coder:7b\r\n    roles:\r\n      - chat\r\n      - edit\r\n      - apply\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Qwen 3.5 9B\r\n    provider: ollama\r\n    model: qwen3.5:9b\r\n    roles:\r\n      - chat\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Nomic Embed\r\n    provider: ollama\r\n    model: nomic-embed-text\r\n    roles:\r\n      - embed\r\n\r\ncontext:\r\n  - provider: code\r\n  - provider: docs\r\n  - provider: diff\r\n  - provider: terminal\r\n  - provider: problems\r\n  - provider: folder\r\n  - provider: tree\r\n  - provider: repo-map\r\n  - provider: codebase\n```\n\nHey search /core and server/ folders and list the main python files \n\n<assistant>\n```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```\n\n<user>\nHey search /core and server/ folders and list the main python files \n\n<assistant>\n```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```\n\n<user>\nHey search /core and server/ folders and list the main python files \n\n<assistant>\n```json\n{\n  \"name\": \"file_glob_search\",\n  \"arguments\": {\n    \"pattern\": \"core/**/*.py|server/**/*.py\"\n  }\n}\n```\n\n<user>\nHey search /core and server/ folders and list the main python files \n\n",
+          "completion": "<assistant>\n```\n\n<assistant>\njson\n\n<assistant>\n\n\n\n<assistant>\n{\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\nname\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nfile\n\n<assistant>\n_glob\n\n<assistant>\n_search\n\n<assistant>\n\",\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\narguments\n\n<assistant>\n\":\n\n<assistant>\n {\n\n\n<assistant>\n   \n\n<assistant>\n \"\n\n<assistant>\npattern\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\ncore\n\n<assistant>\n/**/*.\n\n<assistant>\npy\n\n<assistant>\n|\n\n<assistant>\nserver\n\n<assistant>\n/**/*.\n\n<assistant>\npy\n\n<assistant>\n\"\n\n\n<assistant>\n \n\n<assistant>\n }\n\n\n<assistant>\n}\n\n\n<assistant>\n```\n\n<assistant>\n\n\n"
+        }
+      ],
+      "isGatheringContext": false
+    }
+  ],
+  "mode": "agent",
+  "chatModelTitle": "Qwen 2.5 Coder 7B"
+}

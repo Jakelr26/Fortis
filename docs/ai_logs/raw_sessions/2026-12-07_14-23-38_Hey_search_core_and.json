@@ -1,0 +1,185 @@
+{
+  "sessionId": "247c91e5-6595-4919-8e8e-e46e17195cd8",
+  "title": "Hey search /core and server/ folders and list the main python files ",
+  "workspaceDirectory": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis",
+  "history": [
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hey search /core and server/ folders and list the main python files "
+          }
+        ],
+        "id": "4dce5aed-ae09-4401-8d18-dfbecb560bd2"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hey search /core and server/ folders and list the main python files "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "9513260b-591e-4013-a712-42dd23ffe8d3",
+        "role": "assistant",
+        "content": "```json\n{\"name\": \"file_glob_search\", \"arguments\": {\"pattern\": \"core/**.py|server/**.py\"}}\n```"
+      },
+      "contextItems": [],
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in agent mode.\n\n  If you need to use multiple tools, you can call multiple read-only tools simultaneously.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n\nFor larger codeblocks (>20 lines), use brief language-appropriate placeholders for unmodified sections, e.g. '// ... existing code ...'\n\nHowever, only output codeblocks for suggestion and demonstration purposes, for example, when enumerating multiple hypothetical options. For implementing changes, use the edit tools.\n\n</important_rules>\n\n<user>\nHey search /core and server/ folders and list the main python files \n\n",
+          "completion": "<assistant>\n```\n\n<assistant>\njson\n\n<assistant>\n\n\n\n<assistant>\n{\"\n\n<assistant>\nname\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nfile\n\n<assistant>\n_glob\n\n<assistant>\n_search\n\n<assistant>\n\",\n\n<assistant>\n \"\n\n<assistant>\narguments\n\n<assistant>\n\":\n\n<assistant>\n {\"\n\n<assistant>\npattern\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\ncore\n\n<assistant>\n/**\n\n<assistant>\n.\n\n<assistant>\npy\n\n<assistant>\n|\n\n<assistant>\nserver\n\n<assistant>\n/**\n\n<assistant>\n.\n\n<assistant>\npy\n\n<assistant>\n\"}}\n\n\n<assistant>\n```\n\n<assistant>\n\n\n"
+        }
+      ],
+      "isGatheringContext": false
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hey search /core and server/ folders and list the main python files "
+          }
+        ],
+        "id": "f5620b55-c6f2-4e4b-83df-f406823141c8"
+      },
+      "contextItems": [
+        {
+          "name": "Instructions",
+          "description": "Instructions",
+          "content": "Use the above code to answer the following question. You should not reference any files outside of what is shown, unless they are commonly known files, like a .gitignore or package.json. Reference the filenames whenever possible. If there isn't enough information to answer the question, suggest where the user might look to learn more.",
+          "hidden": true,
+          "id": {
+            "providerTitle": "codebase",
+            "itemId": "2e9d33c2-7487-40ec-a386-0f8fb0c81cbd"
+          }
+        },
+        {
+          "name": "config.yaml (1-45)",
+          "description": "config.yaml",
+          "content": "```config.yaml\nname: Fortis Local Assistant\nversion: 1.0.0\nschema: v1\n\nmodels:\n  - name: Qwen 2.5 Coder 7B\n    provider: ollama\n    model: qwen2.5-coder:7b\n    roles:\n      - chat\n      - edit\n      - apply\n    capabilities:\n      - tool_use\n    defaultCompletionOptions:\n      contextLength: 16384\n      maxTokens: 4096\n\n  - name: Qwen 3.5 9B\n    provider: ollama\n    model: qwen3.5:9b\n    roles:\n      - chat\n    capabilities:\n      - tool_use\n    defaultCompletionOptions:\n      contextLength: 16384\n      maxTokens: 4096\n\n  - name: Nomic Embed\n    provider: ollama\n    model: nomic-embed-text\n    roles:\n      - embed\n\ncontext:\n  - provider: code\n  - provider: docs\n  - provider: diff\n  - provider: terminal\n  - provider: problems\n  - provider: folder\n  - provider: tree\n  - provider: repo-map\n  - provider: codebase\n\n```",
+          "uri": {
+            "type": "file",
+            "value": "file:///c%3A/Users/jake/.continue/config.yaml"
+          },
+          "id": {
+            "providerTitle": "codebase",
+            "itemId": "21e54b9a-69d1-4da3-8be0-11d6397c9860"
+          }
+        },
+        {
+          "name": "configforcontrinue.yaml (1-46)",
+          "description": "OSAI_setup_and_evidenceing/configforcontrinue.yaml",
+          "content": "```Documentation_and_planning/Setup_and_Screenshots/OSAI_setup_and_evidenceing/configforcontrinue.yaml\n# This was found by research across many different sites and blogs \r\nname: Fortis Local Assistant\r\nversion: 1.0.0\r\nschema: v1\r\n\r\nmodels:\r\n  - name: Qwen 2.5 Coder 7B\r\n    provider: ollama\r\n    model: qwen2.5-coder:7b\r\n    roles:\r\n      - chat\r\n      - edit\r\n      - apply\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Qwen 3.5 9B\r\n    provider: ollama\r\n    model: qwen3.5:9b\r\n    roles:\r\n      - chat\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Nomic Embed\r\n    provider: ollama\r\n    model: nomic-embed-text\r\n    roles:\r\n      - embed\r\n\r\ncontext:\r\n  - provider: code\r\n  - provider: docs\r\n  - provider: diff\r\n  - provider: terminal\r\n  - provider: problems\r\n  - provider: folder\r\n  - provider: tree\r\n  - provider: repo-map\r\n  - provider: codebase\n\n```",
+          "uri": {
+            "type": "file",
+            "value": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis/Documentation_and_planning/Setup_and_Screenshots/OSAI_setup_and_evidenceing/configforcontrinue.yaml"
+          },
+          "id": {
+            "providerTitle": "codebase",
+            "itemId": "b4b6262a-0f71-441f-96a2-5d841fade102"
+          }
+        },
+        {
+          "name": "01-lab-exercises.md (147-156)",
+          "description": "training/01-lab-exercises.md",
+          "content": "```training/01-lab-exercises.md\n\r\n## Troubleshooting\r\n\r\n| Symptom | Cause | Fix |\r\n|---|---|---|\r\n| App won't open | `python` is missing from PATH, or the setup script was blocked by execution policy | Reinstall Python ticking **Add to PATH**, then run `powershell -ExecutionPolicy Bypass -File setup.ps1` |\r\n| Model download stalls | Interrupted Wi-Fi, VPN, or proxy during the one-time download | Click the tier again — downloads are resumable and pick up where they stopped; the instructor can also pre-download the tier for the room |\r\n| Replies are very slow | The model loads on first use, and the 4B tier is heavy on CPU-only machines | Wait for the first reply (10–60 s), or open **⚙ Model** and switch to the 0.8B or 2B tier |\r\n| No findings for a file type | The format was not recognized, or it ingested zero chunks | Check for the `ingested: N chunks indexed` confirmation — supported types include PDF, DOCX, PPTX, XLSX, CSV, configs, and code; if N is 0, convert the file or paste its content into the chat |\r\n| Report request does nothing, or replies with a placeholder warning | No model loaded (stub mode), or the engagement has no attached documents yet | Confirm the status dot is green (open **⚙ Model** if not) and attach files first; stub mode never writes a file. Reports always land in `%APPDATA%\\Fortis\\reports` — use **Open reports folder** (sidebar). You can also trigger generation with `/report [docx\\|pptx\\|pdf]` |\r\n\n```",
+          "uri": {
+            "type": "file",
+            "value": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis/training/01-lab-exercises.md"
+          },
+          "id": {
+            "providerTitle": "codebase",
+            "itemId": "35c8e9ea-d67d-41bd-91ba-100a27b1b72e"
+          }
+        },
+        {
+          "name": "04-desktop-guide.md (61-86)",
+          "description": "training/04-desktop-guide.md",
+          "content": "```training/04-desktop-guide.md\n- **Prep:** run the setup script on your demo machine before the session and\r\n  pre-download the 4B tier — venue Wi-Fi then only matters for participants'\r\n  own downloads.\r\n- **Under-the-hood module:** the desktop app is a thin shell over the\r\n  battle-tested RAG core (`core/`) - report renderers and engagement\r\n  store - the same API and schemas throughout.\r\n- **Offline testing:** the PowerShell commands below validate the whole\r\n  pipeline with no model and no network:\r\n\r\n  ```powershell\r\n  $env:EMBEDDING_BACKEND = \"hash-stub\"; $env:FORTIS_LLM_BACKEND = \"stub\"\r\n  python -m pytest desktop\\tests\\ -q\r\n  ```\r\n- **Headless demo:** `python -m server.app --port 8757` serves the same UI\r\n  at `http://127.0.0.1:8757` (useful when screen-sharing a browser).\r\n\r\n## Troubleshooting\r\n\r\n| Symptom | Fix |\r\n|---|---|\r\n| `python` not found (Windows) | Reinstall Python, tick **Add to PATH** |\r\n| Setup script blocked (Windows) | `powershell -ExecutionPolicy Bypass -File setup.ps1` |\r\n| Very slow first answer | The model loads on first use (10–60 s). Later answers are faster. |\r\n| High-VRAM tier greyed out | GPU is below that tier's minimum VRAM — pick a smaller tier (e.g. the 4B default) |\r\n| Answers are stub/placeholder text | No model downloaded yet — open **⚙ Model** |\r\n| Report link doesn't download | The browser blocked it — files are in the reports folder (sidebar button) |\r\n\n```",
+          "uri": {
+            "type": "file",
+            "value": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis/training/04-desktop-guide.md"
+          },
+          "id": {
+            "providerTitle": "codebase",
+            "itemId": "20499be7-4791-40a4-a956-a85282fc0dc9"
+          }
+        },
+        {
+          "name": "05-setup-guide.md (24-56)",
+          "description": "training/05-setup-guide.md",
+          "content": "```training/05-setup-guide.md\n| 6 | GPU (optional) | NVIDIA with 4+ GB VRAM (e.g. RTX 3050) for fast answers; 8+ GB VRAM recommended. CPU-only works too — just slower | Open PowerShell, run `nvidia-smi` — if it lists your GPU, it is ready |\r\n| 7 | NVIDIA driver | Up to date, from https://www.nvidia.com/drivers — only needed if you have an NVIDIA GPU | `nvidia-smi` shows a driver version |\r\n| 8 | Internet | Needed once, for downloads (~2 GB of packages + ~3.4 GB model). The app itself runs fully offline afterwards | Any browser works |\r\n\r\nNotes:\r\n\r\n- If you are missing Python, install it from the link above and **tick\r\n  \"Add python.exe to PATH\"** on the first installer screen — this is the single\r\n  most common setup problem. Close and reopen PowerShell after installing.\r\n- The GPU is optional. Without one, Fortis runs the AI engine on the CPU:\r\n  answers take longer, but everything else is identical.\r\n\r\n## Run the setup script\r\n\r\nOpen PowerShell in the Fortis folder (`C:\\Fortis`), then run:\r\n\r\n```powershell\r\npowershell -ExecutionPolicy Bypass -File setup.ps1\r\n```\r\n\r\nUse this exact command. A plain double-click \"Run with PowerShell\" can be\r\nblocked by corporate policy; the `-ExecutionPolicy Bypass` form is not.\r\n\r\nTotal time: roughly **10–15 minutes** on the first run (most of it is the\r\ndependency download). On later runs the script skips everything already done\r\nand starts the app in seconds.\r\n\r\n### What the script does, step by step\r\n\r\nEach step prints a status line. Success looks like this:\r\n\r\n**Step 1 — Python check** (~5 seconds)\r\n\r\n\n```",
+          "uri": {
+            "type": "file",
+            "value": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis/training/05-setup-guide.md"
+          },
+          "id": {
+            "providerTitle": "codebase",
+            "itemId": "28674d29-07da-4e00-8c8e-3dfdfefb874c"
+          }
+        }
+      ],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "codebase",
+                  "label": "Codebase",
+                  "renderInlineAs": "",
+                  "query": null,
+                  "itemType": "contextProvider"
+                }
+              },
+              {
+                "type": "text",
+                "text": " Hey search /core and server/ folders and list the main python files "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "47eb9ae2-5573-43a9-989e-a34da131d9bf",
+        "role": "assistant",
+        "content": "```json\n{\"name\": \"file_glob_search\", \"arguments\": {\"pattern\": \"core/**.py|server/**.py\"}}\n```"
+      },
+      "contextItems": [],
+      "isGatheringContext": false,
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in chat mode.\n\n  If the user asks to make changes to files offer that they can use the Apply Button on the code block, or switch to Agent Mode to make the suggested updates automatically.\n  If needed concisely explain to the user they can switch to agent mode using the Mode Selector dropdown and provide no other details.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n  When addressing code modification requests, present a concise code snippet that\n  emphasizes only the necessary changes and uses abbreviated placeholders for\n  unmodified sections. For example:\n\n  ```language /path/to/file\n  // ... existing code ...\n\n  {{ modified code here }}\n\n  // ... existing code ...\n\n  {{ another modification }}\n\n  // ... rest of code ...\n  ```\n\n  In existing files, you should always restate the function or class that the snippet belongs to:\n\n  ```language /path/to/file\n  // ... existing code ...\n\n  function exampleFunction() {\n    // ... existing code ...\n\n    {{ modified code here }}\n\n    // ... rest of function ...\n  }\n\n  // ... rest of code ...\n  ```\n\n  Since users have access to their complete file, they prefer reading only the\n  relevant modifications. It's perfectly acceptable to omit unmodified portions\n  at the beginning, middle, or end of files using these \"lazy\" comments. Only\n  provide the complete file when explicitly requested. Include a concise explanation\n  of changes unless the user specifically asks for code only.\n\n</important_rules>\n\n<user>\nHey search /core and server/ folders and list the main python files \n\n<assistant>\n```json\n{\"name\": \"file_glob_search\", \"arguments\": {\"pattern\": \"core/**.py|server/**.py\"}}\n```\n\n<user>\nUse the above code to answer the following question. You should not reference any files outside of what is shown, unless they are commonly known files, like a .gitignore or package.json. Reference the filenames whenever possible. If there isn't enough information to answer the question, suggest where the user might look to learn more.\n\n```config.yaml\nname: Fortis Local Assistant\nversion: 1.0.0\nschema: v1\n\nmodels:\n  - name: Qwen 2.5 Coder 7B\n    provider: ollama\n    model: qwen2.5-coder:7b\n    roles:\n      - chat\n      - edit\n      - apply\n    capabilities:\n      - tool_use\n    defaultCompletionOptions:\n      contextLength: 16384\n      maxTokens: 4096\n\n  - name: Qwen 3.5 9B\n    provider: ollama\n    model: qwen3.5:9b\n    roles:\n      - chat\n    capabilities:\n      - tool_use\n    defaultCompletionOptions:\n      contextLength: 16384\n      maxTokens: 4096\n\n  - name: Nomic Embed\n    provider: ollama\n    model: nomic-embed-text\n    roles:\n      - embed\n\ncontext:\n  - provider: code\n  - provider: docs\n  - provider: diff\n  - provider: terminal\n  - provider: problems\n  - provider: folder\n  - provider: tree\n  - provider: repo-map\n  - provider: codebase\n\n```\n\n```Documentation_and_planning/Setup_and_Screenshots/OSAI_setup_and_evidenceing/configforcontrinue.yaml\n# This was found by research across many different sites and blogs \r\nname: Fortis Local Assistant\r\nversion: 1.0.0\r\nschema: v1\r\n\r\nmodels:\r\n  - name: Qwen 2.5 Coder 7B\r\n    provider: ollama\r\n    model: qwen2.5-coder:7b\r\n    roles:\r\n      - chat\r\n      - edit\r\n      - apply\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Qwen 3.5 9B\r\n    provider: ollama\r\n    model: qwen3.5:9b\r\n    roles:\r\n      - chat\r\n    capabilities:\r\n      - tool_use\r\n    defaultCompletionOptions:\r\n      contextLength: 16384\r\n      maxTokens: 4096\r\n\r\n  - name: Nomic Embed\r\n    provider: ollama\r\n    model: nomic-embed-text\r\n    roles:\r\n      - embed\r\n\r\ncontext:\r\n  - provider: code\r\n  - provider: docs\r\n  - provider: diff\r\n  - provider: terminal\r\n  - provider: problems\r\n  - provider: folder\r\n  - provider: tree\r\n  - provider: repo-map\r\n  - provider: codebase\n\n```\n\n```training/01-lab-exercises.md\n\r\n## Troubleshooting\r\n\r\n| Symptom | Cause | Fix |\r\n|---|---|---|\r\n| App won't open | `python` is missing from PATH, or the setup script was blocked by execution policy | Reinstall Python ticking **Add to PATH**, then run `powershell -ExecutionPolicy Bypass -File setup.ps1` |\r\n| Model download stalls | Interrupted Wi-Fi, VPN, or proxy during the one-time download | Click the tier again — downloads are resumable and pick up where they stopped; the instructor can also pre-download the tier for the room |\r\n| Replies are very slow | The model loads on first use, and the 4B tier is heavy on CPU-only machines | Wait for the first reply (10–60 s), or open **⚙ Model** and switch to the 0.8B or 2B tier |\r\n| No findings for a file type | The format was not recognized, or it ingested zero chunks | Check for the `ingested: N chunks indexed` confirmation — supported types include PDF, DOCX, PPTX, XLSX, CSV, configs, and code; if N is 0, convert the file or paste its content into the chat |\r\n| Report request does nothing, or replies with a placeholder warning | No model loaded (stub mode), or the engagement has no attached documents yet | Confirm the status dot is green (open **⚙ Model** if not) and attach files first; stub mode never writes a file. Reports always land in `%APPDATA%\\Fortis\\reports` — use **Open reports folder** (sidebar). You can also trigger generation with `/report [docx\\|pptx\\|pdf]` |\r\n\n```\n\n```training/04-desktop-guide.md\n- **Prep:** run the setup script on your demo machine before the session and\r\n  pre-download the 4B tier — venue Wi-Fi then only matters for participants'\r\n  own downloads.\r\n- **Under-the-hood module:** the desktop app is a thin shell over the\r\n  battle-tested RAG core (`core/`) - report renderers and engagement\r\n  store - the same API and schemas throughout.\r\n- **Offline testing:** the PowerShell commands below validate the whole\r\n  pipeline with no model and no network:\r\n\r\n  ```powershell\r\n  $env:EMBEDDING_BACKEND = \"hash-stub\"; $env:FORTIS_LLM_BACKEND = \"stub\"\r\n  python -m pytest desktop\\tests\\ -q\r\n  ```\r\n- **Headless demo:** `python -m server.app --port 8757` serves the same UI\r\n  at `http://127.0.0.1:8757` (useful when screen-sharing a browser).\r\n\r\n## Troubleshooting\r\n\r\n| Symptom | Fix |\r\n|---|---|\r\n| `python` not found (Windows) | Reinstall Python, tick **Add to PATH** |\r\n| Setup script blocked (Windows) | `powershell -ExecutionPolicy Bypass -File setup.ps1` |\r\n| Very slow first answer | The model loads on first use (10–60 s). Later answers are faster. |\r\n| High-VRAM tier greyed out | GPU is below that tier's minimum VRAM — pick a smaller tier (e.g. the 4B default) |\r\n| Answers are stub/placeholder text | No model downloaded yet — open **⚙ Model** |\r\n| Report link doesn't download | The browser blocked it — files are in the reports folder (sidebar button) |\r\n\n```\n\n```training/05-setup-guide.md\n| 6 | GPU (optional) | NVIDIA with 4+ GB VRAM (e.g. RTX 3050) for fast answers; 8+ GB VRAM recommended. CPU-only works too — just slower | Open PowerShell, run `nvidia-smi` — if it lists your GPU, it is ready |\r\n| 7 | NVIDIA driver | Up to date, from https://www.nvidia.com/drivers — only needed if you have an NVIDIA GPU | `nvidia-smi` shows a driver version |\r\n| 8 | Internet | Needed once, for downloads (~2 GB of packages + ~3.4 GB model). The app itself runs fully offline afterwards | Any browser works |\r\n\r\nNotes:\r\n\r\n- If you are missing Python, install it from the link above and **tick\r\n  \"Add python.exe to PATH\"** on the first installer screen — this is the single\r\n  most common setup problem. Close and reopen PowerShell after installing.\r\n- The GPU is optional. Without one, Fortis runs the AI engine on the CPU:\r\n  answers take longer, but everything else is identical.\r\n\r\n## Run the setup script\r\n\r\nOpen PowerShell in the Fortis folder (`C:\\Fortis`), then run:\r\n\r\n```powershell\r\npowershell -ExecutionPolicy Bypass -File setup.ps1\r\n```\r\n\r\nUse this exact command. A plain double-click \"Run with PowerShell\" can be\r\nblocked by corporate policy; the `-ExecutionPolicy Bypass` form is not.\r\n\r\nTotal time: roughly **10–15 minutes** on the first run (most of it is the\r\ndependency download). On later runs the script skips everything already done\r\nand starts the app in seconds.\r\n\r\n### What the script does, step by step\r\n\r\nEach step prints a status line. Success looks like this:\r\n\r\n**Step 1 — Python check** (~5 seconds)\r\n\r\n\n```\n\nHey search /core and server/ folders and list the main python files \n\n",
+          "completion": "<assistant>\n```\n\n<assistant>\njson\n\n<assistant>\n\n\n\n<assistant>\n{\"\n\n<assistant>\nname\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nfile\n\n<assistant>\n_glob\n\n<assistant>\n_search\n\n<assistant>\n\",\n\n<assistant>\n \"\n\n<assistant>\narguments\n\n<assistant>\n\":\n\n<assistant>\n {\"\n\n<assistant>\npattern\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\ncore\n\n<assistant>\n/**\n\n<assistant>\n.\n\n<assistant>\npy\n\n<assistant>\n|\n\n<assistant>\nserver\n\n<assistant>\n/**\n\n<assistant>\n.\n\n<assistant>\npy\n\n<assistant>\n\"}}\n\n\n<assistant>\n```\n\n<assistant>\n\n\n"
+        }
+      ]
+    }
+  ],
+  "mode": "chat",
+  "chatModelTitle": "Qwen 2.5 Coder 7B"
+}
