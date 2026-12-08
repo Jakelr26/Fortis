@@ -8,6 +8,7 @@
   [ok] Engine installed (CPU)
 
   still runs but on cpu which is not ideal
+  - this no longer appears as it thinks that it is running, becuse no fail, but is on CPU
 
 ###########################################################################################################
 
@@ -32,4 +33,8 @@ FAILED desktop/tests/test_integration.py::test_report_generation_engagement_not_
   [X] Self-test failed - see output above
   Press Enter to exit: 
 
-  ###########################################################################################################
+###########################################################################################################
+
+
+
+###########################################################################################################
