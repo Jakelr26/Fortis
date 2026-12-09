@@ -20,4 +20,5 @@ function Check-CUDA {
 Check-CUDA
 
 the function name uses unapproved verbs for the function that would instantly not work.
+it also gets me the drivers for debian, not windows
 ####################################################################################################################################

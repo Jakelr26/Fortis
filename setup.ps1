@@ -69,36 +69,11 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "  [ok] Dependencies present" -ForegroundColor Green
 }
 
-# 4.1 Check for CUDA Toolkit and install if missing
-function Get-CUDA {
-    $nvccPath = Invoke-Native { Get-Command nvcc -ErrorAction SilentlyContinue }
-    if (-not $nvccPath) {
-        try {
-            Write-Host "  [..] CUDA Toolkit not found. Attempting to install CUDA Toolkit..."
-            $cudaUrl = "https://developer.download.nvidia.com/compute/cuda/repos/wsl2x64/x86_64/cuda-wsl2-x86_64-12.4.141-1_amd64.deb"
-            $cudaFile = "cuda-wsl2-x86_64-12.4.141-1_amd64.deb"
-            Invoke-Native { Invoke-WebRequest -Uri $cudaUrl -OutFile $cudaFile }
-            Invoke-Native { wsl --distribution Ubuntu --user root dpkg -i $cudaFile }
-            Invoke-Native { wsl --distribution Ubuntu --user root apt-get update }
-            Invoke-Native { wsl --distribution Ubuntu --user root apt-get install -y cuda }
-            Write-Host "  [ok] CUDA Toolkit installed"  -ForegroundColor Green
-        }
-        catch {
-            Write-Host "  [X] CUDA Toolkit install FAILED!"  -ForegroundColor Red
-        }
-    } else {
-        Write-Host "  [ok] CUDA Toolkit found" -ForegroundColor Green
-    }
 
-}
-
-# Call the CUDA check function
-Get-CUDA
-
-# 4.2 llama-cpp-python: prebuilt CUDA wheel if GPU, else prebuilt CPU wheel
+# 4 llama-cpp-python: prebuilt CUDA wheel if GPU, else prebuilt CPU wheel
 #    (never builds from source - that needs MSVC/CMake which we can't assume)
 $marker = Join-Path $PSScriptRoot ".llama-cuda-ok"
-$dllHook = "import os, site; [os.add_dll_directory(os.path.join(p, 'nvidia', d, 'bin')) for p in site.getsitepackages() if os.path.isdir(os.path.join(p, 'nvidia')) for d in os.listdir(os.path.join(p, 'nvidia')) if os.path.isdir(os.path.join(p, 'nvidia', d, 'bin'))]"
+$dllHook = "import ctypes, os, site; [os.add_dll_directory(p2) for p in site.getsitepackages() for p2 in ([os.path.join(p, 'nvidia', d, 'bin') for d in (os.listdir(os.path.join(p, 'nvidia')) if os.path.isdir(os.path.join(p, 'nvidia')) else [])] + [os.path.join(p, 'llama_cpp', 'lib')]) if os.path.isdir(p2)]; [ctypes.CDLL(os.path.join(p, 'llama_cpp', 'lib', dll)) for p in site.getsitepackages() for dll in ('ggml-base.dll', 'ggml-cpu.dll', 'ggml-cuda.dll', 'ggml.dll') if os.path.isfile(os.path.join(p, 'llama_cpp', 'lib', dll))]"
 function Test-LlamaImport { #added lots of dependencies to ensure all pckgs are installed. 
     $code = "$dllHook; import llama_cpp"
     Invoke-Native { & $venvPy -c $code 2>&1 } | Out-Null
@@ -136,6 +111,8 @@ if ($needsInstall) {
 
     if ($hasNvidia) {
         Write-Host "       NVIDIA GPU detected - trying the CUDA wheel first..."
+        Write-Host "                           - Installing CUDA math DLLs..."
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 nvidia-curand-cu12 nvidia-cusparse-cu12 nvidia-cufft-cu12 } | Out-Null
         Write-Host "   [!] llama-cpp-python may be installed, uninstalling it to reinstall clean" -ForegroundColor Yellow
         Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python } | Out-Null
         Invoke-Native { & $venvPy -m pip install --disable-pip-version-check nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 } | Out-Null
