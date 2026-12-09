@@ -1,12 +1,12 @@
 # Workshop: How to Build Your Own AI Cybersecurity Advisor
 
-> **Builder-level guide.** This document walks through the architecture and
-> code. For the end-user
-> half-day workshop (no coding), follow `03-syllabus.md` with labs from
+> **Builder-level guide.** This document walks through the architecture and  
+> code. For the end-user  
+> half-day workshop (no coding), follow `03-syllabus.md` with labs from  
 > `01-lab-exercises.md` instead.
 
-**Duration:** 3-4 hours (with breaks)
-**Level:** Intermediate — assumes basic Python and networking knowledge
+**Duration:** 3-4 hours (with breaks)  
+**Level:** Intermediate — assumes basic Python and networking knowledge  
 **Goal:** Build a fully local, GPU-accelerated cybersecurity advisory tool that ingests documents, maps findings to security frameworks, and generates professional reports.
 
 ---
@@ -23,7 +23,6 @@ A system called **Fortis** — an AI cybersecurity consultant that:
 
 ### Architecture Overview
 
-```
 ```
 ┌──────────────────┐      ┌──────────────────────┐      ┌───────────────┐
 │  Chat UI         │◄────►│  server/ (FastAPI)   │◄────►│  engine/      │
@@ -43,7 +42,7 @@ A system called **Fortis** — an AI cybersecurity consultant that:
 ### Hardware Requirements
 
 | Component | Minimum | Recommended |
-|-----------|---------|-------------|
+| --- | --- | --- |
 | CPU | 4 cores | 6+ cores |
 | RAM | 16 GB | 32 GB |
 | GPU | 4 GB VRAM (RTX 3050) | 8+ GB VRAM |
@@ -54,16 +53,19 @@ A system called **Fortis** — an AI cybersecurity consultant that:
 ## Workshop Agenda
 
 ### Module 1: Foundations (45 min)
+
 1. Why local AI for cybersecurity? (privacy, compliance, air-gapped environments)
 2. RAG architecture explained — why not just use ChatGPT?
 3. Component tour: engine, FastAPI, ChromaDB, chat UI
 
 ### Module 2: Infrastructure Setup (30 min)
-4. Local stack setup and launch (setup.ps1 / setup.sh)
+
+4. Local stack setup and launch (setup.ps1 / [setup.sh](http://setup.sh))
 5. Pulling the LLM and configuring the embedding model
 6. Verifying the stack is running
 
 ### Module 3: RAG Core Deep Dive
+
 7. **File Ingestion Pipeline** — parsing PDFs, DOCX, configs, code
 8. **Embeddings & Vector Store** — how documents become searchable
 9. **RAG Retrieval** — building context for the LLM
@@ -72,11 +74,13 @@ A system called **Fortis** — an AI cybersecurity consultant that:
 12. **Report Generation** — structured output into DOCX/PPTX/PDF
 
 ### Module 4: Frontend & Integration (30 min)
+
 13. Chat UI and persona injection
 14. Orchestration — connecting UI to the RAG core
 15. Engagement management (persistent client sessions)
 
 ### Module 5: Hands-On Labs (45 min)
+
 16. Lab 1: Verify setup & first chat
 17. Lab 2: Upload and analyze a sample firewall config
 18. Lab 3: Generate a consultant report (docx, pptx, pdf)
@@ -84,6 +88,7 @@ A system called **Fortis** — an AI cybersecurity consultant that:
 20. Lab 5: Structured output (tables and diagrams)
 
 ### Module 6: Advanced Topics (30 min)
+
 21. Map-reduce analysis for large documents
 22. Custom framework ingestion (loading official PDFs)
 23. Testing without a GPU (offline test suite)
@@ -123,6 +128,7 @@ Response: generic advice        LLM: sees your actual config
 ```
 
 The flow:
+
 1. **Ingest** — parse documents, split into chunks, embed into vectors
 2. **Store** — keep vectors in a database (ChromaDB)
 3. **Retrieve** — when user asks a question, find the most relevant chunks
@@ -132,7 +138,7 @@ The flow:
 ### Component Tour
 
 | Component | Role | Technology |
-|-----------|------|------------|
+| --- | --- | --- |
 | LLM | Text generation | llama.cpp + Qwen3.5 GGUF (local) |
 | Embeddings | Convert text to vectors | bge-small-en-v1.5 (CPU) |
 | Vector Store | Store and search vectors | ChromaDB (persistent, local) |
@@ -156,10 +162,11 @@ desktop/  pywebview launcher (the "app window")
 ```
 
 Key design decisions:
+
 - **LLM runs in-process** — llama.cpp inside the Python app, no HTTP hop
 - **GPU offload auto-detected** — falls back to CPU on modest hardware
-- **Local data only** — models, ChromaDB, uploads, reports, and the SQLite
-  store live under one data root: `%APPDATA%\Fortis` on Windows,
+- **Local data only** — models, ChromaDB, uploads, reports, and the SQLite  
+  store live under one data root: `%APPDATA%\Fortis` on Windows,  
   `~/.local/share/Fortis` elsewhere (override with `FORTIS_DATA_DIR`)
 
 ### Step-by-Step Setup
@@ -197,8 +204,9 @@ Upload → Extract Text → Chunk Text → Embed → Store in ChromaDB
 ```
 
 **Supported formats:**
+
 | Format | Parser | Notes |
-|--------|--------|-------|
+| --- | --- | --- |
 | PDF | PyMuPDF (fitz) | Extracts per-page with page markers |
 | DOCX | python-docx | Paragraphs + table rows |
 | PPTX | python-pptx | Slides with text frames + tables |
@@ -208,6 +216,7 @@ Upload → Extract Text → Chunk Text → Embed → Store in ChromaDB
 | TXT/MD | plaintext | Direct read |
 
 **Chunking strategy** (token-aware sliding window):
+
 - Default chunk size: 500 tokens (~2000 characters)
 - Overlap: 75 tokens (~300 characters)
 - Splits on paragraph boundaries to preserve code/config structure
@@ -260,6 +269,7 @@ _frameworks    # NIST CSF, OWASP, CIS Controls, MITRE ATT&CK
 ```
 
 **Query flow:**
+
 ```python
 def query_user_documents(engagement_id, query, top_k=6):
     query_vector = embed_query(query)          # Embed the question
@@ -272,6 +282,7 @@ def query_user_documents(engagement_id, query, top_k=6):
 ```
 
 **Two collections, two purposes:**
+
 - `user_documents` — your client's uploaded files, scoped per engagement
 - `security_frameworks` — always-available reference controls (NIST, OWASP, CIS)
 
@@ -318,8 +329,8 @@ You are Fortis, a senior cybersecurity consultant AI.
 
 **File:** `engine/llama_engine.py`
 
-A local llama.cpp backend running a Qwen3.5 GGUF in-process — no Ollama,
-no HTTP hop. The chat template is applied by llama.cpp via
+A local llama.cpp backend running a Qwen3.5 GGUF in-process — no Ollama,  
+no HTTP hop. The chat template is applied by llama.cpp via  
 `create_chat_completion`;
 
 ```python
@@ -336,6 +347,7 @@ def chat(messages, temperature=0.2, max_tokens=None):
 ```
 
 **Two modes:**
+
 - `chat()` — single completion, used for report generation
 - `chat_stream()` — generator, used for streaming chat responses to the UI
 
@@ -346,6 +358,7 @@ def chat(messages, temperature=0.2, max_tokens=None):
 This is the most sophisticated component. Report generation uses two strategies:
 
 #### Flat Path (small documents)
+
 When total uploaded content fits in one context window (< ~5000 tokens):
 
 ```
@@ -355,6 +368,7 @@ All chunks + Framework references → Single LLM call → SecurityReport JSON
 Simple, fast, cheap.
 
 #### Map-Reduce Path (large documents)
+
 When content exceeds the threshold — a 200-page policy document won't be silently truncated:
 
 ```
@@ -399,12 +413,13 @@ async def generate_security_report(engagement_id, focus_instructions=""):
 The structured `SecurityReport` Pydantic model is rendered into three formats:
 
 | Format | Library | Output |
-|--------|---------|--------|
+| --- | --- | --- |
 | DOCX | python-docx | Color-coded severity, heading structure, bullet lists |
 | PPTX | python-pptx | Title slide, executive summary, one slide per finding |
 | PDF | ReportLab | Page-formatted with colors, labels, lists |
 
 **The schema** (`reports/schema.py`):
+
 ```python
 class Finding(BaseModel):
     title: str
@@ -437,8 +452,8 @@ class SecurityReport(BaseModel):
 
 **File:** `server/static/index.html`
 
-The chat UI is a static page served by FastAPI (or wrapped by pywebview in
-the desktop app). Streaming responses, markdown tables, and the engagement
+The chat UI is a static page served by FastAPI (or wrapped by pywebview in  
+the desktop app). Streaming responses, markdown tables, and the engagement  
 sidebar are rendered client-side; vendor libraries are bundled locally.
 
 ### 4.2 Orchestration — Connecting UI to the RAG Core
@@ -451,7 +466,7 @@ The orchestration layer is the glue between the chat route and the RAG core:
 2. **Routes** engagement commands (`/new-engagement`, `/use`, `/report`, etc.)
 3. **Ingests** attached files into the RAG core
 4. **Enforces** the cybersecurity-only guardrail (rejects off-topic queries)
-5. **Detects** report generation intent ("generate a docx report") and renders
+5. **Detects** report generation intent ("generate a docx report") and renders  
    the file into the reports folder
 6. **Detects** structured-output requests (tables, Mermaid diagrams)
 7. **Condenses** follow-up questions before retrieval
@@ -490,20 +505,22 @@ Client: "Acme Corp"
 ```
 
 **Storage:** SQLite database (`engagements.sqlite3`) with four tables:
+
 - `clients` — organization name, slug-based ID
 - `engagements` — name, status, notes, linked to client
 - `active_engagement` — per-user pointer to current engagement
 - `chat_messages` — per-engagement chat transcript (newest 500 turns kept)
 
 **Chat commands** (typed as messages):
+
 | Command | Effect |
-|---------|--------|
+| --- | --- |
 | `/new-engagement Client :: Name` | Create and activate |
 | `/engagements` | List all |
 | `/use <id>` | Switch active |
 | `/whoami` | Show current + files |
 | `/close-engagement` | Mark closed |
-| `/report [docx\|pptx\|pdf]` | Generate a report for the active engagement (defaults to docx) |
+| `/report [docx|pptx|pdf]` | Generate a report for the active engagement (defaults to docx) |
 
 ---
 
@@ -533,6 +550,7 @@ pytest desktop/tests/ -v
 ```
 
 The test suite uses:
+
 - `EMBEDDING_BACKEND=hash-stub` — deterministic pseudo-embeddings (no HuggingFace download)
 - Monkeypatched LLM — returns canned responses (no model needed)
 - Temporary directories for Chroma and SQLite
@@ -542,12 +560,14 @@ This validates the wiring (routing, schema, map-reduce triggering) without model
 ### 6.3 What This Is / Isn't
 
 **IS:**
+
 - Document and config review advisor
 - Framework mapping (NIST, OWASP, CIS, MITRE)
 - Consultant-style report generation
 - Fully local, air-gap capable
 
 **ISN'T:**
+
 - Malware sandbox
 - Network scanner
 - PCAP deep-inspection tool
@@ -570,9 +590,9 @@ The persona is explicitly instructed to say so if asked to do live/binary analys
 
 ## Resources
 
-- **NIST CSF 2.0:** https://www.nist.gov/cyberframework
-- **OWASP Top 10:2025:** https://owasp.org/Top10/2025/
-- **CIS Controls v8.1:** https://www.cisecurity.org/controls
-- **MITRE ATT&CK:** https://attack.mitre.org/
-- **llama.cpp:** https://github.com/ggml-org/llama.cpp
-- **ChromaDB:** https://www.trychroma.com/
+- **NIST CSF 2.0:** [https://www.nist.gov/cyberframework](https://www.nist.gov/cyberframework)
+- **OWASP Top 10:2025:** [https://owasp.org/Top10/2025/](https://owasp.org/Top10/2025/)
+- **CIS Controls v8.1:** [https://www.cisecurity.org/controls](https://www.cisecurity.org/controls)
+- **MITRE ATT&CK:** [https://attack.mitre.org/](https://attack.mitre.org/)
+- **llama.cpp:** [https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)
+- **ChromaDB:** [https://www.trychroma.com/](https://www.trychroma.com/)

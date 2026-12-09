@@ -1,40 +1,19 @@
 ###########################################################################################################
 
-1. Cuda Wheel has failed to install or import, despite having an RXT 4060 so this is an issue 
-  [..] Installing the local AI engine (llama.cpp, ~200 MB)...
-       NVIDIA GPU detected - trying the CUDA wheel first...
-       CUDA wheel failed to install or import - cleaning up and trying the CPU wheel...
-       Trying the prebuilt CPU wheel (llama.cpp CPU index)...
-  [ok] Engine installed (CPU)
-
-  still runs but on cpu which is not ideal
-  - this no longer appears as it thinks that it is running, becuse no fail, but is on CPU
-
-###########################################################################################################
-
   2. Running offline santity tests appears to have issue with deprication
 
 ###########################################################################################################
 
-  3. failed 10 tests:
-  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ===========================
-FAILED desktop/tests/test_chat_history.py::test_report_turns_are_persisted_too
-FAILED desktop/tests/test_chat_report_export.py::test_stream_report_request_writes_file_to_report_dir[docx-.docx-<lambda>]
-FAILED desktop/tests/test_chat_report_export.py::test_stream_report_request_writes_file_to_report_dir[pptx-.pptx-<lambda>]
-FAILED desktop/tests/test_chat_report_export.py::test_stream_report_request_writes_file_to_report_dir[pdf-.pdf-<lambda>]
-FAILED desktop/tests/test_chat_report_export.py::test_stream_report_request_format_selection
-FAILED desktop/tests/test_chat_report_export.py::test_chat_report_request_writes_file
-FAILED desktop/tests/test_chat_report_export.py::test_report_slash_command_generates_and_downloads
-FAILED desktop/tests/test_chat_report_export.py::test_stream_report_without_documents_is_friendly_error
-FAILED desktop/tests/test_integration.py::test_report_generation_invalid_format
-FAILED desktop/tests/test_integration.py::test_report_generation_engagement_not_found
-10 failed, 229 passed, 2 warnings in 11.25s
-  [X] Self-test failed - see output above
-  Press Enter to exit: 
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf "HTTP/1.1 302 Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO:engine.model_manager:Downloaded Qwen3.5-4B-Q4_K_M.gguf -> C:\Users\jake\AppData\Roaming\Fortis\models\Qwen3.5-4B-Q4_K_M.gguf
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/bartowski/Llama-3.2-3B-Instruct-GGUF/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf "HTTP/1.1 302 Found"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/bartowski/Llama-3.2-3B-Instruct-GGUF/xet-read-token/5ab33fa94d1d04e903623ae72c95d1696f09f9e8 "HTTP/1.1 200 OK"
+
+issue when running Quen3.5 4B
 
 ###########################################################################################################
 
-
-
-###########################################################################################################
+When Switching to some models, it doesnt say that the modele is active

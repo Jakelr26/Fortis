@@ -116,7 +116,7 @@ if ($needsInstall) {
         Write-Host "   [!] llama-cpp-python may be installed, uninstalling it to reinstall clean" -ForegroundColor Yellow
         Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python } | Out-Null
         Invoke-Native { & $venvPy -m pip install --disable-pip-version-check nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 } | Out-Null
-        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --only-binary :all: "llama-cpp-python==0.3.37" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 } | Out-Null
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --only-binary :all: "llama-cpp-python==0.3.34" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 } | Out-Null
         if (Test-LlamaGPU) {
             $ok = $true
             New-Item -ItemType File -Path $marker -Force | Out-Null
@@ -128,7 +128,7 @@ if ($needsInstall) {
     }
     if (-not $ok) {
         Write-Host "       Trying the prebuilt CPU wheel (llama.cpp CPU index)..."
-        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: "llama-cpp-python==0.3.36" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu } | Out-Null
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: "llama-cpp-python==0.3.33" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu } | Out-Null
         if ((Test-LlamaImport)) { 
             $ok = $true 
             if (Test-Path $marker) { Remove-Item $marker -Force }
@@ -172,14 +172,23 @@ if ($needsInstall) {
 
 # 5. offline self-test (fast, no model download)
 Write-Host "  [..] Running offline sanity tests..."
+
+$prevAppData = $env:APPDATA
+$testAppData = Join-Path $env:TEMP "fortis-pytest-appdata"
+New-Item -ItemType Directory -Path $testAppData -Force | Out-Null
+$env:APPDATA = $testAppData
 $env:EMBEDDING_BACKEND = "hash-stub"
-Invoke-Native { & $venvPy -m pytest desktop\tests\ -q --no-header 2>&1 } | Select-Object -Last 15
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "  [X] Self-test failed - see output above" -ForegroundColor Red
-    Read-Host "  Press Enter to exit"
-    exit 1
+try {
+    Invoke-Native { & $venvPy -m pytest desktop\tests\ -q --no-header 2>&1 } | Select-Object -Last 15
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "  [X] Self-test failed - see output above" -ForegroundColor Red
+        Read-Host "  Press Enter to exit"
+        exit 1
+    }
+} finally {
+    $env:APPDATA = $prevAppData
+    Remove-Item Env:EMBEDDING_BACKEND -ErrorAction SilentlyContinue
 }
-Remove-Item Env:EMBEDDING_BACKEND -ErrorAction SilentlyContinue
 Write-Host "  [ok] Self-tests passed"
 
 Write-Host ""
