@@ -1,0 +1,24 @@
+####################################################################################################################################
+# 4. Check for CUDA Toolkit and install if missing
+function Check-CUDA {
+    $nvccPath = Invoke-Native { Get-Command nvcc -ErrorAction SilentlyContinue }
+    if (-not $nvccPath) {
+        Write-Host "  [..] CUDA Toolkit not found. Attempting to install CUDA Toolkit..."
+        $cudaUrl = "https://developer.download.nvidia.com/compute/cuda/repos/wsl2x64/x86_64/cuda-wsl2-x86_64-12.4.141-1_amd64.deb"
+        $cudaFile = "cuda-wsl2-x86_64-12.4.141-1_amd64.deb"
+        Invoke-Native { Invoke-WebRequest -Uri $cudaUrl -OutFile $cudaFile }
+        Invoke-Native { wsl --distribution Ubuntu --user root dpkg -i $cudaFile }
+        Invoke-Native { wsl --distribution Ubuntu --user root apt-get update }
+        Invoke-Native { wsl --distribution Ubuntu --user root apt-get install -y cuda }
+        Write-Host "  [ok] CUDA Toolkit installed"
+    } else {
+        Write-Host "  [ok] CUDA Toolkit found"
+    }
+}
+
+# Call the CUDA check function
+Check-CUDA
+
+the function name uses unapproved verbs for the function that would instantly not work.
+it also gets me the drivers for debian, not windows
+####################################################################################################################################

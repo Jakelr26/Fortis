@@ -20,7 +20,14 @@ import sys
 
 _ACTIVE_BACKEND: str = os.getenv("FORTIS_LLM_BACKEND", "auto")  # auto | llama | stub
 
+
+def set_backend(name: str) -> None:
+    """Forces a backend. Used by tests ('stub') and the desktop launcher."""
+    global _ACTIVE_BACKEND
+    _ACTIVE_BACKEND = name
+
 if sys.platform == "win32" and hasattr(os, "add_dll_directory"):
+    import ctypes
     for pkg_dir in site.getsitepackages():
         nvidia_root = os.path.join(pkg_dir, "nvidia")
         if os.path.isdir(nvidia_root):
@@ -28,12 +35,16 @@ if sys.platform == "win32" and hasattr(os, "add_dll_directory"):
                 bin_path = os.path.join(nvidia_root, subdir, "bin")
                 if os.path.isdir(bin_path):
                     os.add_dll_directory(bin_path)
-
-def set_backend(name: str) -> None:
-    """Forces a backend. Used by tests ('stub') and the desktop launcher."""
-    global _ACTIVE_BACKEND
-    _ACTIVE_BACKEND = name
-
+        llama_lib = os.path.join(pkg_dir, "llama_cpp", "lib")
+        if os.path.isdir(llama_lib):
+            os.add_dll_directory(llama_lib)
+            for dll_name in ("ggml-base.dll", "ggml-cpu.dll", "ggml-cuda.dll", "ggml.dll"):
+                dll_path = os.path.join(llama_lib, dll_name)
+                if os.path.isfile(dll_path):
+                    try:
+                        ctypes.CDLL(dll_path)
+                    except OSError:
+                        pass
 
 def get_backend() -> str:
     return _ACTIVE_BACKEND
