@@ -2,19 +2,32 @@
 # Usage:  right-click -> Run with PowerShell, or:  powershell -ExecutionPolicy Bypass -File setup.ps1
 $ErrorActionPreference = "Stop"
 
+# function Invoke-Native {
+#     param([scriptblock]$Command)
+#     $prev = $ErrorActionPreference
+#     $ErrorActionPreference = "Continue"
+#     try { & $Command } finally { $ErrorActionPreference = $prev }
+# }
+
 function Invoke-Native {
     param([scriptblock]$Command)
     $prev = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
-    try { & $Command } finally { $ErrorActionPreference = $prev }
+    try { 
+        $output = & $Command 2>&1
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host $output -ForegroundColor Green
+        } else {
+            Write-Host $output -ForegroundColor Red
+        }
+    } finally { 
+        $ErrorActionPreference = $prev 
+    }
 }
-
-$useGPUFirst = $true  # Set this to $true to prioritize GPU, $false to prioritize CPU
-
 
 Write-Host ""
 Write-Host "  Fortis - Cybersecurity Advisor : setup" -ForegroundColor Cyan
-Write-Host "  ----------------------------------------" -ForegroundColor DarkGray
+Write-Host "  ----------------------------------------" -ForegroundColor Magenta
 
 # 1. Python check
 $py = $null
@@ -41,7 +54,7 @@ if (-not (Test-Path ".venv\Scripts\python.exe")) {
     & $py -m venv .venv
     if ($LASTEXITCODE -ne 0) { Write-Host "  [X] venv creation failed" -ForegroundColor Red; Read-Host "  Press Enter to exit"; exit 1 }
 } else {
-    Write-Host "  [ok] Virtual environment exists"
+    Write-Host "  [ok] Virtual environment exists" -ForegroundColor Green
 }
 $venvPy = ".\.venv\Scripts\python.exe"
 
@@ -51,12 +64,38 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "  [..] Installing dependencies (first run only, ~5 min)..."
     & $venvPy -m pip install --disable-pip-version-check -r requirements-dev.txt
     if ($LASTEXITCODE -ne 0) { Write-Host "  [X] Dependency install failed - check internet connection" -ForegroundColor Red; Read-Host "  Press Enter to exit"; exit 1 }
-    Write-Host "  [ok] Dependencies installed"
+    Write-Host "  [ok] Dependencies installed" -ForegroundColor Green
 } else {
-    Write-Host "  [ok] Dependencies present"
+    Write-Host "  [ok] Dependencies present" -ForegroundColor Green
 }
 
-# 4. llama-cpp-python: prebuilt CUDA wheel if GPU, else prebuilt CPU wheel
+# 4.1 Check for CUDA Toolkit and install if missing
+function Get-CUDA {
+    $nvccPath = Invoke-Native { Get-Command nvcc -ErrorAction SilentlyContinue }
+    if (-not $nvccPath) {
+        try {
+            Write-Host "  [..] CUDA Toolkit not found. Attempting to install CUDA Toolkit..."
+            $cudaUrl = "https://developer.download.nvidia.com/compute/cuda/repos/wsl2x64/x86_64/cuda-wsl2-x86_64-12.4.141-1_amd64.deb"
+            $cudaFile = "cuda-wsl2-x86_64-12.4.141-1_amd64.deb"
+            Invoke-Native { Invoke-WebRequest -Uri $cudaUrl -OutFile $cudaFile }
+            Invoke-Native { wsl --distribution Ubuntu --user root dpkg -i $cudaFile }
+            Invoke-Native { wsl --distribution Ubuntu --user root apt-get update }
+            Invoke-Native { wsl --distribution Ubuntu --user root apt-get install -y cuda }
+            Write-Host "  [ok] CUDA Toolkit installed"  -ForegroundColor Green
+        }
+        catch {
+            Write-Host "  [X] CUDA Toolkit install FAILED!"  -ForegroundColor Red
+        }
+    } else {
+        Write-Host "  [ok] CUDA Toolkit found" -ForegroundColor Green
+    }
+
+}
+
+# Call the CUDA check function
+Get-CUDA
+
+# 4.2 llama-cpp-python: prebuilt CUDA wheel if GPU, else prebuilt CPU wheel
 #    (never builds from source - that needs MSVC/CMake which we can't assume)
 $marker = Join-Path $PSScriptRoot ".llama-cuda-ok"
 $dllHook = "import os, site; [os.add_dll_directory(os.path.join(p, 'nvidia', d, 'bin')) for p in site.getsitepackages() if os.path.isdir(os.path.join(p, 'nvidia')) for d in os.listdir(os.path.join(p, 'nvidia')) if os.path.isdir(os.path.join(p, 'nvidia', d, 'bin'))]"
@@ -97,15 +136,16 @@ if ($needsInstall) {
 
     if ($hasNvidia) {
         Write-Host "       NVIDIA GPU detected - trying the CUDA wheel first..."
+        Write-Host "   [!] llama-cpp-python may be installed, uninstalling it to reinstall clean" -ForegroundColor Yellow
         Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python } | Out-Null
-        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 } | Out-Null
-        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: "llama-cpp-python==0.3.37" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 } | Out-Null
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 } | Out-Null
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --only-binary :all: "llama-cpp-python==0.3.37" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 } | Out-Null
         if (Test-LlamaGPU) {
             $ok = $true
             New-Item -ItemType File -Path $marker -Force | Out-Null
-            Write-Host "  [ok] Engine installed (GPU-accelerated)"
+            Write-Host "  [ok] Engine installed (GPU-accelerated)" -ForegroundColor Green
         } else {
-            Write-Host "       CUDA wheel failed to install or import - cleaning up and trying the CPU wheel..."
+            Write-Host "       CUDA wheel failed to install or import - cleaning up and trying the CPU wheel..." -ForegroundColor Red
             Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python } | Out-Null
         }
     }
@@ -115,7 +155,7 @@ if ($needsInstall) {
         if ((Test-LlamaImport)) { 
             $ok = $true 
             if (Test-Path $marker) { Remove-Item $marker -Force }
-            Write-Host "  [ok] Engine installed (CPU)"
+            Write-Host "  [ok] Engine installed (CPU)" -ForegroundColor Yellow
         } else {
             Write-Host "       CPU wheel unavailable - cleaning up and trying PyPI (may build from source)..."
             Invoke-Native { & $venvPy -m pip uninstall --disable-pip-version-check --yes llama-cpp-python } | Out-Null
