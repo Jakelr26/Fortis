@@ -1,0 +1,57 @@
+Guest Lec Fortis Notes
+
+Ahmad Fuad Kamarazaman - Guest 
+
+Lot of QC needed 
+Ahmad has the full system mostly done - I belive we can actually find his fork on Git 
+
+Short lecture - then live demo 
+Ahmad Lives in Malaysia 
+fortis is a passion project, he thinks will make "good money" 
+
+Says what fortis does 
+1. accepts configs, policies, logs, code and architechture docs
+2. Retirves relevant contect with hybrid vector and RAG 
+3. Gorunds advice in 12 frame works 
+4. Generates consultant grade reports in DOCX .. 
+5. he skipped to soon 
+
+1. Foundations 
+%APPDATA%/Fortis - clear this to wipe all data 
+Fortis takes way to long on a CPU - But on GPU it is fast 
+Need atyleast 16gb dram and 4gb VRAM or a good CPU 
+Need 50gb free (for multiple models) 
+With RAG, it doesn't give generic advice, it gives specific, evidence-based responses
+
+RAG -  Ingest - store -> Retrive -> Generate -> Respond
+
+2. Infrastrcutre Setup 
+.env files has a lot of the configurations set up my Ahmad
+Lots of stuff I already know from doing the setup and coursework.
+
+3. RAG core deep drive 
+The RAG can ingest PDF, DOCX, PPTX, XLSX / CSV, CODE and config, TXT and MD using a plethora of Parsers 
+
+
+4. Frontend and integration 
+A good Improvement is the frontend 
+Engagement management - it all runs on SQLite - this could be changed though
+
+5. Hands-on Lab
+SHows him running Fortis 
+
+Notes:
+Ahmad wants fortis to be more than just a chat bot. 
+- Reviewing source code and telling you what vulnerabilities are there - good way to improve fortis 
+- anything using open source LLM
+
+- Maing folders to focus on
+	4 folders - core embedded stuff, the heart 
+		engine - model stuff
+		Server - works on the orchestration 
+		Desktop - where fortis houses the chat interface
+
+- Can create folders, he is looking forward to seeing it
+	- Makes it easier to follow the structure
+
+ - Try Linus on FM for QC

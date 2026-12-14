@@ -17,3 +17,12 @@ issue when running Quen3.5 4B
 ###########################################################################################################
 
 When Switching to some models, it doesnt say that the modele is active
+
+###########################################################################################################
+
+try with no GPU - finish bottom part of lab 05
+
+###########################################################################################################
+
+When generating a report, i fot erros and prompting em to reload model (may be to do with contedxt window)
+when I reloaded the model, it then generatedcx the report 
