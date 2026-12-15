@@ -2,7 +2,24 @@ from typing import Dict, List, Literal, Optional
 from pydantic import BaseModel, Field
 
 SeverityLevel = Literal["Critical", "High", "Medium", "Low", "Informational"]
-FrameworkName = Literal["NIST_CSF", "OWASP_TOP10", "CIS_CONTROLS"]
+FrameworkName = Literal[
+    "NIST_CSF",
+    "OWASP_TOP10",
+    "CIS_CONTROLS",
+    "MITRE_ATTACK",
+    "CIS_BENCHMARKS",
+    "ISO_27001",
+    "PCI_DSS",
+    "SOC_2",
+    "SOC2_TSC",
+    "GDPR",
+    "HIPAA",
+    "HIPAA_SECURITY_RULE",
+    "NIST_800-53",
+    "NIST_800_53",
+    "CWE_TOP25",
+    "SOC_PLAYBOOKS",
+]
 
 
 class Finding(BaseModel):
