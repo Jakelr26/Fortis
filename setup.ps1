@@ -108,7 +108,7 @@ if ($needsInstall) {
     #         $LASTEXITCODE = 0
     #     }
     # }
-
+    # $hasNvidia = $false # Used for testing CPU
     if ($hasNvidia) {
         Write-Host "       NVIDIA GPU detected - trying the CUDA wheel first..."
         Write-Host "                           - Installing CUDA math DLLs..."
@@ -128,7 +128,7 @@ if ($needsInstall) {
     }
     if (-not $ok) {
         Write-Host "       Trying the prebuilt CPU wheel (llama.cpp CPU index)..."
-        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: "llama-cpp-python==0.3.33" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu } | Out-Null
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: "llama-cpp-python==0.3.34" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu } | Out-Null
         if ((Test-LlamaImport)) { 
             $ok = $true 
             if (Test-Path $marker) { Remove-Item $marker -Force }

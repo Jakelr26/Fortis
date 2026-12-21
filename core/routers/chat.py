@@ -1,3 +1,4 @@
+import time
 from typing import List, Dict, Optional
 
 from fastapi import APIRouter, HTTPException
@@ -123,9 +124,21 @@ async def chat_stream_endpoint(req: ChatRequest):
 
     async def generator():
         acc = []
+        t0 =  time.perf_counter()
+        ttft = None
+        chunks = 0
         async for token in chat_stream(messages):
+            if ttft is None:
+                ttft = time.perf_counter() - t0
+            chunks += 1
             acc.append(token)
             yield token
+        total = time.perf_counter() - t0
+        tps = chunks / total if total > 0 else 0
+        print(
+            f"TTFT={ttft or 0:.2f}s |  Chunks={chunks} | ~{tps:.1f} tok/s | Total={total:.2f}s |",
+            flush=True,
+        )
         await _persist_turn(req.engagement_id, req.message, "".join(acc))
 
     return StreamingResponse(generator(), media_type="text/plain")
