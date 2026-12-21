@@ -10,8 +10,8 @@ if __name__ == '__main__':
     # Sample text containing indicators
     sample_log = """
     User attempted to scan 192.168.1.5 using tool T1595. 
-    They then exploited public facing app on domain evil.com (CVE-2023-XXXX). 
-    File hash for malware was a1b2c3d4e5f67890a1b2c3d4e5f67890abcdef1234567890abcdef12345678 (SHA256).
+    They then exploited public facing app on domain evil.com (CVE-2024-3094). 
+    File hash for malware was a1b2c3d4e5f67890a1b2c3d4e5f67890abcdef1234567890abcdef12345678ab (SHA256).
     """
 
     # Run enrichment

@@ -8,19 +8,23 @@ class SecurityEnricher:
         If not provided, uses default logic without external lookup (fallback).
         """
         self.mitre_db = {}
-        if mitre_data_path and self._load_json(mitre_data_path):
-            self.mitre_db.update(self._load_json(mitre_data_path))
+        if mitre_data_path:
+            loaded = self._load_json(mitre_data_path)
+            if loaded:
+                self.mitre_db.update(loaded)
 
-    def _load_json(self, path):
+    @staticmethod
+    def _load_json(path):
+        func_db = {}
         try:
             with open(path) as f:
                 data = json.load(f)
                 # Flatten list of dicts to easy lookup dict {id: obj}
                 for item in data:
-                    self.mitre_db[item['id']] = item
-            return True
+                    func_db[item['id']] = item
+            return func_db
         except Exception:
-            return False
+            return {}
 
     def _extract_indicators(self, text):
         """Extracts IPs, Domains, Hashes (MD5/SHA1/SHA256), CVEs, MITRE IDs."""
@@ -31,21 +35,21 @@ class SecurityEnricher:
         indicators.extend(re.findall(ip_pattern, text))
 
         # 2. Domains (simple heuristic)
-        domain_pattern = r'\b(?:www\.)?\w[-.]+\.(?:com|net|org|io|edu|gov)\b(?!.*\d{4})' # Avoid dates looking like domains
-        indicators.extend(re.findall(domain_pattern, text))
+        # 2. Domains
+        domain_pattern = r'\b(?:[a-zA-Z0-9-]+\.)+(?:com|net|org|io|edu|gov|ru|uk)\b'
+        indicators.extend(re.findall(domain_pattern, text, re.IGNORECASE))
 
-        # 3. Hashes (MD5, SHA1, SHA256) - allow common prefixes
-        for h_type in ['MD5', 'SHA1', 'SHA256', 'MD5 ', 'SHA1 ', 'SHA256 ']:
-            pattern = r'\b(?:' + re.escape(h_type.strip()) + r'\s*[:\s]*\b)?[a-fA-F0-9]{32,64}\b'
-            indicators.extend(re.findall(pattern, text))
+        # 3. Hashes (MD5, SHA1, SHA256) - single pass
+        hash_pattern = r'\b(?:[a-fA-F0-9]{64}|[a-fA-F0-9]{40}|[a-fA-F0-9]{32})\b'
+        indicators.extend(re.findall(hash_pattern, text))
 
         # 4. CVEs
-        cve_pattern = r'\bCVE-[0-9]{4}-[0-9]+\b'
-        indicators.extend(re.findall(cve_pattern, text))
+        cve_pattern = r'\bCVE-[0-9]{4}-[0-9]{4,7}\b'
+        indicators.extend(re.findall(cve_pattern, text, re.IGNORECASE))
 
-        # 5. MITRE ATT&CK IDs (e.g., T1234, TA001)
-        mitre_pattern = r'\b(T[A0-9]{3,5})\b'
-        indicators.extend(re.findall(mitre_pattern, text))
+        # 5. MITRE ATT&CK IDs (including sub-techniques like T1059.001)
+        mitre_pattern = r'\b(?:TA\d{4}|T1\d{3}(?:\.\d{3})?)\b'
+        indicators.extend(re.findall(mitre_pattern, text, re.IGNORECASE))
 
         return list(set(indicators)) # Remove duplicates
 
@@ -63,7 +67,7 @@ class SecurityEnricher:
             if ind.startswith('T') or ind.startswith('TA'):
                 if ind in self.mitre_db and ind not in unique_mitre_ids:
                     item = self.mitre_db[ind]
-                    resolved_mitre_items.append(f"[MITRE {ind}] {item['title']}: {item['text'][:200]}...")
+                    resolved_mitre_items.append(f"[MITRE {ind}] {item['title']}: {item['text']}")
                     unique_mitre_ids.add(ind)
         
         # Remove MITREs from the generic list to avoid clutter in final block if needed, 
@@ -78,13 +82,14 @@ class SecurityEnricher:
         
         if resolved_mitre_items:
             # Sort by ID for consistency
-            resolved_mitre_items.sort(key=lambda x: int(x.split('(')[1].rstrip(']'))) 
+            # resolved_mitre_items.sort(key=lambda x: (x.split('[MITRE ')[1].rstrip(']'))) 
+            resolved_mitre_items.sort()
             context_block_lines.extend(resolved_mitre_items)
         else:
             context_block_lines.append("(No MITRE matches found in local schema)")
 
         context_block_lines.append("")
-        if all_indicators and not resolved_mitre_items:
+        if all_indicators:
              # If we have other indicators but no mitre
              context_block_lines.append("# Other Indicators:")
              # Group hashes/types roughly
@@ -107,8 +112,8 @@ class SecurityEnricher:
              if hash_groups['SHA256']: context_block_lines.append(f"Hashes (SHA256): {', '.join(hash_groups['SHA256'])[:200]}")
              if cve_list: context_block_lines.append(f"CVEs: {', '.join(cve_list)}")
              
-             # Filter remaining to likely IPs/Domains
-             other = [ind for ind in all_indicators if ind not in hash_groups['MD5'] and ind not in hash_groups['SHA1'] and ind not in hash_groups['SHA256'] and 'CVE-' not in ind]
+             # Filter remaining to likely IPs/Domains (exclude already-enriched MITRE IDs)
+             other = [ind for ind in all_indicators if ind not in hash_groups['MD5'] and ind not in hash_groups['SHA1'] and ind not in hash_groups['SHA256'] and 'CVE-' not in ind and ind not in unique_mitre_ids]
              if other: context_block_lines.append(f"Others (IP/Dom/CVE-like): {', '.join(other)}")
 
         return "\n".join(context_block_lines)
