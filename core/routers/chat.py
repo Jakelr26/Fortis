@@ -13,6 +13,9 @@ from ..rag import ROLE_PRESETS
 from ..structured import FORMAT_INSTRUCTIONS, REPAIR_INSTRUCTIONS, detect_structured_output_request, reply_has_valid_diagram, is_valid_gfm_table
 from .report import generate_report_result
 from engine import chat, chat_stream
+from core.security_enricher import SecurityEnricher
+
+enricher = SecurityEnricher(mitre_data_path="core/frameworks/mitre_attack.json")
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -28,6 +31,7 @@ def _require_engagement(engagement_id: str) -> None:
     if not store.get_engagement(engagement_id):
         raise HTTPException(404, f"Engagement '{store.clean(engagement_id)}' not found. Create or select one first.")
 
+    
 
 async def _persist_turn(engagement_id: str, user_text: str, assistant_text: str) -> None:
     """Best-effort persistence of a chat turn; a failed write must never break
@@ -59,11 +63,13 @@ async def run_structured_turn(engagement_id: str, message: str, history, intent:
 @router.post("")
 async def chat_endpoint(req: ChatRequest):
     _require_engagement(req.engagement_id)
-    req.message = store.clean(req.message)
+    req.message = store.clean(req.message)  
+
     if req.history:
         for entry in req.history:
             entry["content"] = store.clean(entry.get("content", ""))
     fmt = ri.detect_report_request(req.message)
+   
     if fmt:
         if ri.is_stub_backend():
             reply = ri.chat_stub_gate_reply()
@@ -78,11 +84,18 @@ async def chat_endpoint(req: ChatRequest):
     role = req.role if req.role in ROLE_PRESETS else None
     retrieval_query = await condense_query(req.history, req.message, settings.rag_level)
     intent = detect_structured_output_request(req.message)
+
     if intent:
         reply = await run_structured_turn(req.engagement_id, req.message, req.history or [], intent, role)
         await _persist_turn(req.engagement_id, req.message, reply)
         return {"reply": reply}
     messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query)
+
+    enriched_block = enricher.process_for_llm(req.message)
+    if "Total Indicators Found: 0" not in enriched_block:    
+        print(enriched_block, flush=True)                    
+        messages.append({"role": "system", "content": enriched_block})
+
     reply = await chat(messages)
     await _persist_turn(req.engagement_id, req.message, reply)
     return {"reply": reply}
@@ -92,6 +105,7 @@ async def chat_endpoint(req: ChatRequest):
 async def chat_stream_endpoint(req: ChatRequest):
     _require_engagement(req.engagement_id)
     req.message = store.clean(req.message)
+
     if req.history:
         for entry in req.history:
             entry["content"] = store.clean(entry.get("content", ""))
@@ -121,6 +135,11 @@ async def chat_stream_endpoint(req: ChatRequest):
             yield reply
         return StreamingResponse(generator(), media_type="text/plain")
     messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query)
+
+    enriched_block = enricher.process_for_llm(req.message)
+    if "Total Indicators Found: 0" not in enriched_block:        
+        print(enriched_block, flush=True)            
+        messages.append({"role": "system", "content": enriched_block})
 
     async def generator():
         acc = []

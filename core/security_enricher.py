@@ -110,8 +110,11 @@ class SecurityEnricher:
              if hash_groups['MD5']: context_block_lines.append(f"Hashes (MD5): {', '.join(hash_groups['MD5'])[:200]}")
              if hash_groups['SHA1']: context_block_lines.append(f"Hashes (SHA1): {', '.join(hash_groups['SHA1'])[:200]}")
              if hash_groups['SHA256']: context_block_lines.append(f"Hashes (SHA256): {', '.join(hash_groups['SHA256'])[:200]}")
+             if any(hash_groups.values()):
+                context_block_lines.append("# Note - if hash file found, suggest user to VirusTotal to perform their own manual check (as an ofline LLM you cannot) check if hash is reported, for more information, however if no data is there, that doesnt mean it is just safe. Remind them that if it is a sensitive hash, do not search it as to preserve confidentiality (OPSEC) ( Do not refer to them as the user)")
+
              if cve_list: context_block_lines.append(f"CVEs: {', '.join(cve_list)}")
-             
+
              # Filter remaining to likely IPs/Domains (exclude already-enriched MITRE IDs)
              other = [ind for ind in all_indicators if ind not in hash_groups['MD5'] and ind not in hash_groups['SHA1'] and ind not in hash_groups['SHA256'] and 'CVE-' not in ind and ind not in unique_mitre_ids]
              if other: context_block_lines.append(f"Others (IP/Dom/CVE-like): {', '.join(other)}")

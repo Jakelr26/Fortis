@@ -18,7 +18,8 @@ Stage 3 enghancement ideas
 
 
 - Security Enhancement - Build  python module that pulls IPs, domains hashees, CVEs nad MITRE ids from uploaded files or prompts, this then gets appened to the block before the LLM actually runs
-    - this should save context window and keep from hallucinations 
+    - this should save context window and keep from hallucinations - DONE
+    - STILL COULD ADD DATABASES FOR HASHES OR CVEs ETC
 
 
 - Engineering Enhancement - Automated Evaluation Harness
