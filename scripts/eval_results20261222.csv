@@ -1,0 +1,9 @@
+timestamp,run_number,prompt_preview,ttft_seconds,tps_tok_per_sec,total_time_seconds,chunks_processed,citations_found,valid_citations,hallucination_status,response_length
+2026-12-22T17:18:28,1,What are the OWASP Top 10 risks I should check first in a new web application?,16.783,49.32,16.783,413,5,5,VALID,3725
+2026-12-22T17:20:12,2,Compare NIST CSF 2.0 functions with CIS Controls v8.1 in a table.,104.447,16.16,104.447,844,1,0,HALLUCINATED/UNKNOWN,7596
+2026-12-22T17:20:22,3,Which finding is highest risk and why?,9.988,52.53,9.988,262,1,1,VALID,2361
+2026-12-22T17:20:28,4,Give me a structured summary of the findings as a table.,6.386,49.1,6.386,156,1,1,VALID,1411
+2026-12-22T17:22:10,1,What are the OWASP Top 10 risks I should check first in a new web application?,17.456,46.99,17.456,410,5,5,VALID,3691
+2026-12-22T17:22:30,2,Compare NIST CSF 2.0 functions with CIS Controls v8.1 in a table.,20.583,40.14,20.583,413,3,2,VALID,3718
+2026-12-22T17:22:39,3,Which finding is highest risk and why?,8.971,53.13,8.971,238,2,2,VALID,2145
+2026-12-22T17:22:47,4,Give me a structured summary of the findings as a table.,7.434,52.28,7.434,194,1,1,VALID,1749

@@ -23,7 +23,9 @@ Stage 3 enghancement ideas
 
 
 - Engineering Enhancement - Automated Evaluation Harness
-    - When Fortis starts, a python script is run, it used a fixed list of test prompts, using sample-lab-docs, records the responses and scores them in a results file. 
+    - When Fortis starts, a python script is run, it used a fixed list of test prompts, 
+      using sample-lab-docs, records the responses and scores them in a results file. - DONE
+      COULD HAVE MORE SAMPLE LABS IMPLEMENTED IF HAE TIME AND MORE TESTING
 
 
 - Inovation Enhancement - Two Step SOC Triage -> to breif.
