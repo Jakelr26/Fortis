@@ -1,3 +1,4 @@
+import time
 from typing import List, Dict, Optional
 
 from fastapi import APIRouter, HTTPException
@@ -12,7 +13,12 @@ from ..rag import ROLE_PRESETS
 from ..structured import FORMAT_INSTRUCTIONS, REPAIR_INSTRUCTIONS, detect_structured_output_request, reply_has_valid_diagram, is_valid_gfm_table
 from .report import generate_report_result
 from engine import chat, chat_stream
+from core.security_enricher import SecurityEnricher
+from core.triage_workflow import convert_triage_to_escalation
 
+from ..context_guard import ContextGuard
+context_guard = ContextGuard()
+enricher = SecurityEnricher(mitre_data_path="core/frameworks/mitre_attack.json")
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 
@@ -27,6 +33,7 @@ def _require_engagement(engagement_id: str) -> None:
     if not store.get_engagement(engagement_id):
         raise HTTPException(404, f"Engagement '{store.clean(engagement_id)}' not found. Create or select one first.")
 
+    
 
 async def _persist_turn(engagement_id: str, user_text: str, assistant_text: str) -> None:
     """Best-effort persistence of a chat turn; a failed write must never break
@@ -58,11 +65,13 @@ async def run_structured_turn(engagement_id: str, message: str, history, intent:
 @router.post("")
 async def chat_endpoint(req: ChatRequest):
     _require_engagement(req.engagement_id)
-    req.message = store.clean(req.message)
+    req.message = store.clean(req.message)  
+
     if req.history:
         for entry in req.history:
             entry["content"] = store.clean(entry.get("content", ""))
     fmt = ri.detect_report_request(req.message)
+   
     if fmt:
         if ri.is_stub_backend():
             reply = ri.chat_stub_gate_reply()
@@ -77,20 +86,53 @@ async def chat_endpoint(req: ChatRequest):
     role = req.role if req.role in ROLE_PRESETS else None
     retrieval_query = await condense_query(req.history, req.message, settings.rag_level)
     intent = detect_structured_output_request(req.message)
+
     if intent:
         reply = await run_structured_turn(req.engagement_id, req.message, req.history or [], intent, role)
         await _persist_turn(req.engagement_id, req.message, reply)
         return {"reply": reply}
     messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query)
-    reply = await chat(messages)
+
+    enriched_block = enricher.process_for_llm(req.message)
+    if "Total Indicators Found: 0" not in enriched_block:    
+        print(enriched_block, flush=True)                    
+        messages.append({"role": "system", "content": enriched_block})
+
+    cleaned_messages, meta_data = context_guard.apply_context_guard(messages, enriched_block)
+    warning_prfix = ""
+    if meta_data.get("dropped_count", 0) > 0 or bool(meta_data.get("pin_warnings")):
+        dropped = meta_data.get("dropped_count", 0)
+        warning_prfix = (
+            f"⚠️ **Context Window Notice:** {dropped} older message(s) trimmed to stay within budget. "
+            f"Pinned facts (`[PIN]`) and IOCs are preserved — "
+            f"[Download Fortis_Pinned_Context.md](/chat/export-pins)\n\n"
+        )
+
+    final_message = cleaned_messages
+    if warning_prfix:
+        final_message.insert(-1, {"role": "system", "content": f"{warning_prfix} Please review pinned findings carefully."})
+
+    reply = await chat(final_message)
     await _persist_turn(req.engagement_id, req.message, reply)
     return {"reply": reply}
 
+@router.get("/export-pins")
+async def export_pins_endpoint():
+    """Returns a Markdown file with all pinned context items."""
+    path = context_guard.export_pins()
+    if path:
+        # In a real app, read file content and return as text or attachment
+        # For now, returning path (or you could read content here)
+        from fastapi.responses import FileResponse
+        return FileResponse(path, media_type="text/markdown", filename="Fortis_Pinned_Context.md")
+    else:
+        raise HTTPException(404, "No pinned context items to export.")
 
 @router.post("/stream")
 async def chat_stream_endpoint(req: ChatRequest):
     _require_engagement(req.engagement_id)
     req.message = store.clean(req.message)
+
     if req.history:
         for entry in req.history:
             entry["content"] = store.clean(entry.get("content", ""))
@@ -110,9 +152,11 @@ async def chat_stream_endpoint(req: ChatRequest):
         async def generator():
             yield reply
         return StreamingResponse(generator(), media_type="text/plain")
+    
     role = req.role if req.role in ROLE_PRESETS else None
     retrieval_query = await condense_query(req.history, req.message, settings.rag_level)
     intent = detect_structured_output_request(req.message)
+
     if intent:
         reply = await run_structured_turn(req.engagement_id, req.message, req.history or [], intent, role)
         await _persist_turn(req.engagement_id, req.message, reply)
@@ -121,11 +165,58 @@ async def chat_stream_endpoint(req: ChatRequest):
         return StreamingResponse(generator(), media_type="text/plain")
     messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query)
 
+    enriched_block = enricher.process_for_llm(req.message)
+    if "Total Indicators Found: 0" not in enriched_block:        
+        print(enriched_block, flush=True)            
+        messages.append({"role": "system", "content": enriched_block})
+
+    cleaned_messages, meta_data = context_guard.apply_context_guard(messages, enriched_block)
+    warning_prfix = ""
+    if meta_data.get("dropped_count", 0) > 0 or bool(meta_data.get("pin_warnings")):
+        dropped = meta_data.get("dropped_count", 0)
+        warning_prfix = (
+            f"⚠️ **Context Window Notice:** {dropped} older message(s) trimmed to stay within budget. "
+            f"Pinned facts (`[PIN]`) and IOCs are preserved — "
+            f"[Download Fortis_Pinned_Context.md](/chat/export-pins)\n\n"
+        )
+        
+
+    final_message = cleaned_messages
+    if warning_prfix:
+        final_message.insert(-1, {"role": "system", "content": f"{warning_prfix}"})
+
+
     async def generator():
         acc = []
-        async for token in chat_stream(messages):
+        if warning_prfix:
+            acc.append(warning_prfix)
+            yield warning_prfix
+        t0 =  time.perf_counter()
+        ttft = None
+        chunks = 0
+        async for token in chat_stream(final_message):
+            if ttft is None:
+                ttft = time.perf_counter() - t0
+            chunks += 1
             acc.append(token)
             yield token
+
+        if req.role == "soc_triage":
+            step1_text = "".join(acc)
+            divider = "\n\n---\n\n## Step 2: Management Escalation Brief\n\n"
+            acc.append(divider)
+            yield divider
+            brief_messages = convert_triage_to_escalation(step1_text)
+            async for token in chat_stream(brief_messages):
+                acc.append(token)
+                yield token
+        
+        total = time.perf_counter() - t0
+        tps = chunks / total if total > 0 else 0
+        print(
+            f"TTFT={ttft or 0:.2f}s |  Chunks={chunks} | ~{tps:.1f} tok/s | Total={total:.2f}s |",
+            flush=True,
+        )
         await _persist_turn(req.engagement_id, req.message, "".join(acc))
 
     return StreamingResponse(generator(), media_type="text/plain")

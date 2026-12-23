@@ -1,0 +1,275 @@
+[
+  {
+    "id": "PB-TA0043",
+    "title": "Reconnaissance",
+    "text": "The adversary is trying to gather information they can use to plan future operations. Tactics include scanning networks, gathering victim host and identity information. \n\n- Attack: The adversary gathers information to plan future operations.\n- Triage & Contain: Monitor DNS queries for new C2 domains; analyze network traffic for external scan patterns (e.g., SYN scans, port sweeps) using IDS/IPS signatures.\n- Eradicate & Recover: Block identified scan sources at the firewall; update intrusion detection rules; escalate to Tier 2 if the scanning indicates active targeting (APT).",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0043/"
+  },
+  {
+    "id": "PB-T1595",
+    "title": "Active Scanning",
+    "text": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting. Scanning may include probing victim infrastructure via network traffic or collecting data from search engines. \n\n- Attack: Adversaries probe infrastructure via active network scans or search engine gathering.\n- Triage & Contain: Identify unauthorized external IPs accessing internal ports; block scanning ranges at perimeter; investigate any return packets indicating discovery of live hosts.\n- Eradicate & Recover: Preserve and archive scan logs for forensic review; whitelist management teams for authorized scans; escalate GRC if business hours scanning is observed (spearfishing).",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1595/"
+  },
+  {
+    "id": "PB-T1592",
+    "title": "Gather Victim Host Information",
+    "text": "Adversaries may gather information about the victim's hosts that can be used during targeting. Information about hosts may include hardware, software, firmware, or configuration details. \n\n- Attack: Adversaries enumerate system details to identify vulnerabilities and misconfigurations.\n- Triage & Contain: Verify integrity of endpoint configurations against baselines; check for unauthorized remote administration tools installed by attackers.\n- Eradicate & Recover: Reimage compromised systems if backdoored admin tools are found; apply missing patches identified during enumeration review; escalate to Tier 2 for deep malware analysis.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1592/"
+  },
+  {
+    "id": "PB-T1589",
+    "title": "Gather Victim Identity Information",
+    "text": "Adversaries may gather information about the victim's identity that can be used during targeting. Identity information may include names, email addresses, credentials, employee information, or other personal data. \n\n- Attack: Adversaries scrape public data sources or internal directories to build a profile of potential targets.\n- Triage & Contain: Monitor for unauthorized access to HR systems or Active Directory; detect scraping of employee PII from web-facing apps.\n- Eradicate & Recover: Rotate exposed email aliases and social media passwords associated with the company; notify affected employees; escalate GRC for privacy impact assessment.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1589/"
+  },
+  {
+    "id": "PB-TA0001",
+    "title": "Initial Access",
+    "text": "The adversary is trying to get into your network. Initial access tactics include exploiting public-facing applications, phishing, external remote services, and valid accounts. \n\n- Attack: The adversary attempts to breach the perimeter via exploitation or social engineering.\n- Triage & Contain: Correlate web server logs for exploit payloads; analyze email gateways for phishing indicators; verify integrity of remote access gateways (VPN/RDP).\n- Eradicate & Recover: Patch the exploited application immediately; block sending domain/phishing kits at spam filter; escalate to Tier 2 if lateral movement begins.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0001/"
+  },
+  {
+    "id": "PB-T1190",
+    "title": "Exploit Public-Facing Application",
+    "text": "Adversaries may attempt to take advantage of a weakness in an Internet-facing computer or program using software, data, or commands in order to cause unintended or unanticipated behavior. \n\n- Attack: Adversaries exploit known vulnerabilities in web apps or APIs accessible from the internet.\n- Triage & Contain: Check WAF logs for blocked requests; identify which application version was targeted and if RCE payload was executed.\n- Eradicate & Recover: Deploy emergency patch or virtual patch via WAF rule; isolate vulnerable instance from public internet until patched; escalate GRC for vendor liaison.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1190/"
+  },
+  {
+    "id": "PB-T1566",
+    "title": "Phishing",
+    "text": "Adversaries may send phishing messages to gain access to victim systems. Phishing can be targeted (spearphishing) or non-targeted, using various delivery mechanisms. \n\n- Attack: Adversaries utilize email, SMS, or SMS-like attacks to trick users into executing malware or revealing credentials.\n- Triage & Contain: Investigate reported suspicious emails; isolate endpoints that clicked links or downloaded attachments; analyze URL reputation.\n- Eradicate & Recover: Remove malicious downloads and browser extensions; enforce mandatory password reset for all users; conduct phishing simulation training.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1566/"
+  },
+  {
+    "id": "PB-T1133",
+    "title": "External Remote Services",
+    "text": "Adversaries may leverage external-facing remote services to initially access and/or persist within a network. Remote services such as VPNs, Citrix, and other access mechanisms allow users to connect to internal enterprise network resources from external locations. \n\n- Attack: Adversaries brute force or exploit vulnerabilities in exposed remote access services like RDP or SSH.\n- Triage & Contain: Monitor authentication logs for impossible travel or high-rate failures on VPN gateways; enable multi-factor authentication (MFA) enforcement.\n- Eradicate & Recover: Disable unused legacy protocols (e.g., Telnet); segment remote access traffic to a DMZ; escalate to Tier 2 if MFA is bypassed.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1133/"
+  },
+  {
+    "id": "PB-T1078",
+    "title": "Valid Accounts",
+    "text": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. \n\n- Attack: Adversaries utilize stolen or leaked credentials to access systems (e.g., Golden Ticket attacks, pass-the-hash).\n- Triage & Contain: Detect anomalous logins for privileged accounts; monitor for Pass-the-Hash attempts in SMB traffic.\n- Eradicate & Recover: Reset all domain account passwords, especially admin accounts; revoke compromised Kerberos tickets; escalate GRC for access review.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1078/"
+  },
+  {
+    "id": "PB-TA0002",
+    "title": "Execution",
+    "text": "The adversary is trying to run malicious code. Execution tactics involve command and scripting interpreters, exploitation for client execution, and other methods. \n\n- Attack: Adversaries execute code via various means including macro documents or exploiting vulnerabilities.\n- Triage & Contain: Monitor endpoint processes for suspicious interpreters (PowerShell, CMD) with encoded arguments; inspect file integrity of executables.\n- Eradicate & Recover: Remove malicious scripts or binaries; update EDR signatures; escalate to Tier 2 if code is part of a known malware family.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0002/"
+  },
+  {
+    "id": "PB-T1059",
+    "title": "Command and Scripting Interpreter",
+    "text": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries. These interfaces and languages provide ways of interacting with computer systems. \n\n- Attack: Adversaries use shell sessions (PowerShell, Bash) to bypass security controls and automate tasks.\n- Triage & Contain: Analyze PowerShell logs for `-EncodedCommand` or `-ExecutionPolicy Bypass`; detect script downloads from suspicious sources.\n- Eradicate & Recover: Configure secure execution policies (RemoteSigned); contain command history; escalate if script implies advanced persistent threat activity.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1059/"
+  },
+  {
+    "id": "PB-T1203",
+    "title": "Exploitation for Client Execution",
+    "text": "Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices. \n\n- Attack: Adversaries deliver malicious payloads (e.g., PDF, Word doc) exploiting browser or reader vulnerabilities.\n- Triage & Contain: Identify the specific CVE exploited; analyze memory dumps for shellcode execution if RCE occurred.\n- Eradicate & Recover: Patch the vulnerable client application immediately; update browser and OS versions; escalate GRC for supply chain risk review.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1203/"
+  },
+  {
+    "id": "PB-TA0003",
+    "title": "Persistence",
+    "text": "The adversary is trying to maintain their foothold. Persistence techniques include creating accounts, autostart execution, scheduled tasks, and more. \n\n- Attack: Adversaries install mechanisms to ensure they remain present on the system after reboot or admin actions.\n- Triage & Contain: Review startup registry keys and services; check for unauthorized modifications to startup folders (Startup, AppData/Microsoft/Windows).\n- Eradicate & Recover: Remove malicious binaries from Autostart locations; delete rogue scheduled tasks; escalate to Tier 2 for rootkit detection.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0003/"
+  },
+  {
+    "id": "PB-T1136",
+    "title": "Create Account",
+    "text": "Adversaries may create an account to maintain access to victim systems. With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access. \n\n- Attack: Adversaries create new user or service accounts to bypass security groups and avoid detection.\n- Triage & Contain: Audit Active Directory for new account creation events; verify ownership and necessity of new accounts.\n- Eradicate & Recover: Disable and remove unauthorized accounts; review group memberships added to new accounts; escalate GRC for access control policy update.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1136/"
+  },
+  {
+    "id": "PB-T1547",
+    "title": "Boot or Logon Autostart Execution",
+    "text": "Adversaries may configure system settings to automatically execute a program during system boot or logon. Settings may also be modified for persistence. \n\n- Attack: Adversaries place malware in startup locations like registry Run keys, Startup folders, or scheduled tasks.\n- Triage & Contain: Inspect registry Run keys (HKCU/HKLM/SOFTWARE/....); check for hidden services and third-party autoruns.\n- Eradicate & Recover: Delete malicious binaries; revert registry changes to default state; escalate if boot sector is compromised.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1547/"
+  },
+  {
+    "id": "PB-T1053",
+    "title": "Scheduled Task/Job",
+    "text": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. \n\n- Attack: Adversaries create scheduled tasks (Windows Tasks, cron jobs) to run payloads periodically.\n- Triage & Contain: Review Scheduled Tasks list for unauthorized entries; analyze job definitions for encoded commands or external targets.\n- Eradicate & Recover: Disable and remove malicious scheduled tasks; rotate credentials used in task definitions; escalate if task targets internal network shares.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1053/"
+  },
+  {
+    "id": "PB-TA0005",
+    "title": "Defense Evasion",
+    "text": "The adversary is trying to avoid being detected. Defense evasion techniques include indicator removal, obfuscated files, masquerading, and more. \n\n- Attack: Adversaries modify artifacts to hinder detection or remove evidence of their presence.\n- Triage & Contain: Monitor for deletion of log files; check for process hollowing indicators; analyze file entropy for encoding.\n- Eradicate & Recover: Restore logs from backups if deleted maliciously; update EDR rules to detect evasion techniques; escalate GRC for forensic readiness review.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0005/"
+  },
+  {
+    "id": "PB-T1070",
+    "title": "Indicator Removal",
+    "text": "Adversaries may delete or modify artifacts generated within systems to remove evidence of their presence or hinder defenses. \n\n- Attack: Adversaries delete logs, events, and created files to cover tracks.\n- Triage & Contain: Correlate SIEM alerts with file system change detection (File Integrity Monitoring); check cloud audit logs for deletion events.\n- Eradicate & Recover: Reconstruct logs if backup exists; implement immutable logging solutions; escalate Tier 2 if evidence destruction is systematic.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1070/"
+  },
+  {
+    "id": "PB-T1027",
+    "title": "Obfuscated Files or Information",
+    "text": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit. \n\n- Attack: Adversaries encode payloads (e.g., Base64, Packed) to bypass AV detection.\n- Triage & Contain: Decode suspicious files safely in sandboxed environments; check for high entropy binary files;\n- Eradicate & Recover: Extract and analyze the payload after deobfuscation; patch tools used for packing if licensed; escalate GRC for malware research.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1027/"
+  },
+  {
+    "id": "PB-T1036",
+    "title": "Masquerading",
+    "text": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools. \n\n- Attack: Adversaries rename malware to mimic system files or use stolen icons; spoof file hashes.\n- Triage & Contain: Verify digital signatures and publisher info; compare file hashes against known good baselines; inspect UI for visual cloning.\n- Eradicate & Recover: Quarantine masquerading files; update allowlists with correct binaries; educate users on visual phishing;",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1036/"
+  },
+  {
+    "id": "PB-TA0006",
+    "title": "Credential Access",
+    "text": "The adversary is trying to steal account names and passwords. Credential access techniques include OS credential dumping, brute force, and adversary-in-the-middle. \n\n- Attack: Adversaries extract secrets (passwords, hashes, tokens) from memory or files.\n- Triage & Contain: Monitor for LSASS process access; detect Mimikatz execution patterns; analyze authentication failure logs for spray attacks.\n- Eradicate & Recover: Force password reset for affected accounts; rotate service and API keys; revoke compromised session tokens; escalate Tier 2 for credential dump analysis.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0006/"
+  },
+  {
+    "id": "PB-T1003",
+    "title": "OS Credential Dumping",
+    "text": "Adversaries may attempt to dump credentials to obtain account login and credential material, such as hash dumps and Kerber tickets. \n\n- Attack: Adversaries dump SAM (Windows), Shadow Credentials (Linux/Mac), or Kerberos TGTs.\n- Triage & Contain: Check for suspicious handles on `lsass.exe`; monitor Event ID 4624/4625 and Sysmon Event ID 10 (LSASS access) with specific logon types;\n- Eradicate & Recover: Clear credential hives; disable NTLM authentication where possible; escalate GRC for domain controller hardening.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1003/"
+  },
+  {
+    "id": "PB-T1110",
+    "title": "Brute Force",
+    "text": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained. \n\n- Attack: Adversaries guess passwords using automated scripts or dictionaries.\n- Triage & Contain: Monitor authentication logs for high frequency failures; enable account lockout policies;\n- Eradicate & Recover: Lock compromised accounts; enforce strong password policies and MFA; investigate source of leaked password lists used in the attack.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1110/"
+  },
+  {
+    "id": "PB-T1557",
+    "title": "Adversary-in-the-Middle",
+    "text": "Adversaries may attempt to position themselves between two or more networked devices to support follow-on behaviors such as Network Sniffing or Transmitted Data Manipulation. \n\n- Attack: Adversaries intercept traffic on the wire (e.g., evilgin, ARP spoofing) to steal credentials.\n- Triage & Contain: Monitor for ARP table changes; verify SSL/TLS certificate validity; check for unusual routing changes.\n- Eradicate & Recover: Reset all credentials intercepted during the attack; implement mutual TLS (mTLS) for internal services; escalate GRC for network architecture review.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1557/"
+  },
+  {
+    "id": "PB-TA0007",
+    "title": "Discovery",
+    "text": "The adversary is trying to figure out your environment. Discovery techniques include account discovery, system information discovery, and enumeration. \n\n- Attack: Adversaries enumerate users, groups, software versions, and open ports.\n- Triage & Contain: Monitor for bulk queries in AD or SNMP; detect automated network scanning tools; check for `whoami` usage by non-admin processes.\n- Eradicate & Recover: Mask version information on systems; limit AD enumeration permissions; escalate Tier 2 for environment mapping analysis.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0007/"
+  },
+  {
+    "id": "PB-T1087",
+    "title": "Account Discovery",
+    "text": "Adversaries may attempt to get a listing of accounts on a system or within an environment. This information can help adversaries determine which accounts exist. \n\n- Attack: Adversaries run `net user`, LDAP searches, or browse the AD Users container.\n- Triage & Contain: Log all account enumeration queries; monitor for access to global admin groups;\n- Eradicate & Recover: Remove unused legacy accounts; restrict group membership visibility; escalate GRC for account lifecycle review.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1087/"
+  },
+  {
+    "id": "PB-T1082",
+    "title": "System Information Discovery",
+    "text": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture. \n\n- Attack: Adversaries gather OS build numbers, patch levels, and hardware specs for exploitation prioritization.\n- Triage & Contain: Monitor for queries to `wmic`, PowerShell Get-ComputerInfo; check registry keys accessed for version data.\n- Eradicate & Recover: Patch identified vulnerabilities immediately; hide version strings in error messages; escalate GRC for vulnerability management update.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1082/"
+  },
+  {
+    "id": "PB-TA0008",
+    "title": "Lateral Movement",
+    "text": "The adversary is trying to move through your environment. Lateral movement techniques include remote services and lateral tool transfer. \n\n- Attack: Adversaries use valid accounts or tools to move from a compromised host to other systems.\n- Triage & Contain: Monitor for unusual cross-subnet traffic; detect SMB/Remote Desktop usage by non-standard processes;\n- Eradicate & Recover: Block lateral movement vectors at firewall; implement Zero Trust network segmentation; escalate Tier 2 for threat hunting in affected segments.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0008/"
+  },
+  {
+    "id": "PB-T1021",
+    "title": "Remote Services",
+    "text": "Adversaries may use Valid Accounts to log into a service specifically designed to accept remote connections, such as telnet, SSH, and VNC. \n\n- Attack: Adversaries login via RDP, SSH, or Telnet using stolen credentials.\n- Triage & Contain: Block legacy protocols (Telnet/FTP); enforce MFA on RDP/SSH; monitor for failed logins on remote gateways.\n- Eradicate & Recover: Disable unused remote access services; patch vulnerable versions of RDP services; escalate GRC for access policy tightening.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1021/"
+  },
+  {
+    "id": "PB-T1570",
+    "title": "Lateral Tool Transfer",
+    "text": "Adversaries may transfer tools or other files between systems in a compromised environment. Files may be copied from one system to another to stage adversary tools or additional files. \n\n- Attack: Adversaries copy PowerShell scripts, executables, or config files from an attacker-controlled server to victim machines.\n- Triage & Contain: Monitor file transfer activity via SMB/HTTP; check for large outbound file copies to external IPs.\n- Eradicate & Recover: Identify and remove transferred tools; scan endpoints for staged artifacts; escalate Tier 2 for C2 infrastructure analysis.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1570/"
+  },
+  {
+    "id": "PB-TA0009",
+    "title": "Collection",
+    "text": "The adversary is trying to gather data of interest. Collection techniques include gathering data from local systems and network shares. \n\n- Attack: Adversaries scrape files for PII, financial records, or intellectual property.\n- Triage & Contain: Monitor file access patterns on sensitive directories; detect bulk file read operations;\n- Eradicate & Recover: Revoke access to compromised data sources; encrypt sensitive files at rest; escalate GRC for data breach notification if necessary.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0009/"
+  },
+  {
+    "id": "PB-T1005",
+    "title": "Data from Local System",
+    "text": "Adversaries may search local system sources to find files of interest or sensitive information prior to Exfiltration. \n\n- Attack: Adversaries walk directory trees (e.g., C:/, /var/) looking for documents, passwords, or databases.\n- Triage & Contain: Alert on large file reads; monitor access to `passwords.ht`, `.env` files, and git repos;\n- Eradicate & Recover: Sanitize local data sources; implement Data Loss Prevention (DLP) rules; escalate GRC for privacy impact assessment.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1005/"
+  },
+  {
+    "id": "PB-T1039",
+    "title": "Data from Network Shared Drive",
+    "text": "Adversaries may search network shares on computers they have compromised to find files of interest. \n\n- Attack: Adversaries enumerate SMB shares (`net use`, `dir`) and download sensitive data.\n- Triage & Contain: Monitor SMB traffic for large downloads; restrict share access permissions;\n- Eradicate & Recover: Revoke share permissions; audit shared drive contents; escalate Tier 2 for forensic imaging of the compromised host.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1039/"
+  },
+  {
+    "id": "PB-TA0011",
+    "title": "Command and Control",
+    "text": "The adversary is trying to communicate with compromised systems. C2 techniques include application layer protocols and ingress tool transfer. \n\n- Attack: Adversaries establish persistent channels (HTTP/HTTPS, DNS) to receive commands and exfiltrate data.\n- Triage & Contain: Detect beaconing behavior; analyze TLS certificate validity for known bad issuers;\n- Eradicate & Recover: Block C2 domains/IPs at the firewall; scrub browser history and proxy logs; escalate GRC for network architecture review.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0011/"
+  },
+  {
+    "id": "PB-T1071",
+    "title": "Application Layer Protocol",
+    "text": "Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic. \n\n- Attack: Adversaries tunnel C2 traffic over standard ports (e.g., 80, 443) or use legitimate protocols (DNS, SIP).\n- Triage & Contain: Inspect payload of HTTP/DNS traffic for anomalies; monitor for high-volume small packets on standard ports.\n- Eradicate & Recover: Block specific user agents or custom headers; configure WAF to block obfuscated content; escalate Tier 2 for protocol deep packet inspection.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1071/"
+  },
+  {
+    "id": "PB-T1105",
+    "title": "Ingress Tool Transfer",
+    "text": "Adversaries may transfer tools or other files from an external system into a compromised environment. Files may be copied from an external adversary controlled system through the command and control channel. \n\n- Attack: Adversaries download malware, payloads, or toolkits via HTTP/HTTPS or social engineering.\n- Triage & Contain: Monitor for unexpected large file downloads; analyze URLs against threat intelligence feeds;\n- Eradicate & Recover: Block access to identified malicious domains; scan downloaded files and quarantine executables; escalate GRC for supply chain risk review.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1105/"
+  },
+  {
+    "id": "PB-TA0040",
+    "title": "Impact",
+    "text": "The adversary is trying to manipulate, interrupt, or destroy your systems and data. Impact techniques include data encryption and data destruction. \n\n- Attack: Adversaries encrypt files (ransomware) or delete critical data to disrupt operations.\n- Triage & Contain: Detect mass file encryption or deletion patterns; identify ransom notes or encryption extensions;\n- Eradicate & Recover: Isolate infected systems immediately; initiate backup restoration processes; engage legal/PR teams if public sector involved.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/tactics/TA0040/"
+  },
+  {
+    "id": "PB-T1486",
+    "title": "Data Encrypted for Impact",
+    "text": "Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources (ransomware). \n\n- Attack: Adversaries deploy ransomware strains that overwrite existing files with encrypted versions and demand payment.\n- Triage & Contain: Identify encryption extensions (e.g., .locked, .crypt); monitor for unusual CPU usage by file handlers;\n- Eradicate & Recover: Do not pay the ransom; wipe infected volumes; restore from offline backups; escalate executive leadership for decision support.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1486/"
+  },
+  {
+    "id": "PB-T1485",
+    "title": "Data Destruction",
+    "text": "Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources. \n\n- Attack: Adversaries wipe hard drives, delete databases, or format volumes to render systems unusable.\n- Triage & Contain: Monitor for bulk deletion operations (e.g., `del /f /s /q`); check event logs for file attribute changes;\n- Eradicate & Recover: Attempt recovery from immutable snapshots; rebuild data from backups if available; escalate GRC for business continuity review.",
+    "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
+    "source_url": "https://attack.mitre.org/techniques/T1485/"
+  }
+]

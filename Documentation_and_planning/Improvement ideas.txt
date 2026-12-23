@@ -1,0 +1,47 @@
+
+Fix based improvements:
+- Add the framework names to shema.py to stop errors occuring - DONE
+
+- Contex budget warning 
+- ability to enhance context window if need be 
+- Dynamic Scaling (auto scaling n_ctx higher for higher VRAM GPUs)
+- Change the recomended Model to be based upon the CPU/GPU (maybe support for non NVIDA)
+
+- personal isolation gaurd - Injecting a clean persona-transition divider when switching modes
+- Readbility in image chat contrast for mermaid chart generation. - CSS override for darkmode 
+
+
+Stage 3 enghancement ideas
+- Original dataset - expanding to a soc_playbooks.json beyond the original 12 (could be done with another typre of persona)
+    - soc_playbooks.json will be a file withstructured SOC incedent response playbooks 
+    - DONE - could implement a persona though. 
+
+
+- Security Enhancement - Build  python module that pulls IPs, domains hashees, CVEs nad MITRE ids from uploaded files or prompts, this then gets appened to the block before the LLM actually runs
+    - this should save context window and keep from hallucinations - DONE
+    - STILL COULD ADD DATABASES FOR HASHES OR CVEs ETC
+
+
+- Engineering Enhancement - Automated Evaluation Harness
+    - When Fortis starts, a python script is run, it used a fixed list of test prompts, 
+      using sample-lab-docs, records the responses and scores them in a results file. - DONE
+      COULD HAVE MORE SAMPLE LABS IMPLEMENTED IF HAE TIME AND MORE TESTING
+
+
+- Inovation Enhancement - Two Step SOC Triage -> to breif.
+    - Step 1 - Selecting SOC Triage Mode 
+        - Takes uploaded files and extracted IOCs from the Security enhancements implementations and creates a technichal Report with severity, affected parts, ATT&CK technique and containment steps
+    - Step 2 - Escalation breif
+        - Automatically runs after step 1, uses its outputs and turns it into a smanager breif, like business impact etc. 
+
+
+- Additional Evaluation Metric
+    - Use python to check citations
+    - looks in core\frameworks\x.json to see if the data cited exists 
+    - this will be for IDs, so where fortis says "NIST CSF PR.AA says xyz" the code will check if nist_csf contains id PR.AA and will check is the conext is correct 
+    - It will measure this hallicination rate in a CSV table
+
+Lower Priority
+- Customisable repsone length (similar to frontire models "thinking-level")
+- When Slecting model, being able to click off the side of the hotbar to close it rather than only on the cross at the top of the side bar. 
+- Look at issues in Troubleshooting on 01-lab.. and see if they can be automated 
