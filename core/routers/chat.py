@@ -15,8 +15,9 @@ from .report import generate_report_result
 from engine import chat, chat_stream
 from core.security_enricher import SecurityEnricher
 
+from ..context_guard import ContextGuard
+context_guard = ContextGuard()
 enricher = SecurityEnricher(mitre_data_path="core/frameworks/mitre_attack.json")
-
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 
@@ -96,10 +97,31 @@ async def chat_endpoint(req: ChatRequest):
         print(enriched_block, flush=True)                    
         messages.append({"role": "system", "content": enriched_block})
 
-    reply = await chat(messages)
+    cleaned_messages, meta_data = context_guard.apply_context_guard(messages, enriched_block)
+    warning_prfix = ""
+    if meta_data.get("dropped_count", 0) > 0 or bool(meta_data.get("pin_warnings")):
+        warning_prfix = f"\n\n /!\\ Context Window Warning /!\\ \n \t {meta_data['dropped_count']} \n \t Low-priority items dropped to make room" \
+                            f"Critical findings (PINs) are preserved."
+
+    final_message = cleaned_messages
+    if warning_prfix:
+        final_message.insert(-1, {"role": "system", "content": f"{warning_prfix} Please review pinned findings carefully."})
+
+    reply = await chat(final_message)
     await _persist_turn(req.engagement_id, req.message, reply)
     return {"reply": reply}
 
+@router.get("/export-pins")
+async def export_pins_endpoint():
+    """Returns a Markdown file with all pinned context items."""
+    path = context_guard.export_pins()
+    if path:
+        # In a real app, read file content and return as text or attachment
+        # For now, returning path (or you could read content here)
+        from fastapi.responses import FileResponse
+        return FileResponse(path, media_type="text/markdown", filename="Fortis_Pinned_Context.md")
+    else:
+        raise HTTPException(404, "No pinned context items to export.")
 
 @router.post("/stream")
 async def chat_stream_endpoint(req: ChatRequest):
@@ -125,9 +147,11 @@ async def chat_stream_endpoint(req: ChatRequest):
         async def generator():
             yield reply
         return StreamingResponse(generator(), media_type="text/plain")
+    
     role = req.role if req.role in ROLE_PRESETS else None
     retrieval_query = await condense_query(req.history, req.message, settings.rag_level)
     intent = detect_structured_output_request(req.message)
+
     if intent:
         reply = await run_structured_turn(req.engagement_id, req.message, req.history or [], intent, role)
         await _persist_turn(req.engagement_id, req.message, reply)
@@ -141,17 +165,32 @@ async def chat_stream_endpoint(req: ChatRequest):
         print(enriched_block, flush=True)            
         messages.append({"role": "system", "content": enriched_block})
 
+    cleaned_messages, meta_data = context_guard.apply_context_guard(messages, enriched_block)
+    warning_prfix = ""
+    if meta_data.get("dropped_count", 0) > 0 or bool(meta_data.get("pin_warnings")):
+        warning_prfix = f"\n\n /!\\ Context Window Warning /!\\ \n \t {meta_data['dropped_count']} \n \t Low-priority items dropped to make room" \
+                            f"Critical findings (PINs) are preserved."
+
+    final_message = cleaned_messages
+    if warning_prfix:
+        final_message.insert(-1, {"role": "system", "content": f"{warning_prfix}"})
+
+
     async def generator():
         acc = []
+        if warning_prfix:
+            acc.append(warning_prfix)
+            yield warning_prfix
         t0 =  time.perf_counter()
         ttft = None
         chunks = 0
-        async for token in chat_stream(messages):
+        async for token in chat_stream(final_message):
             if ttft is None:
                 ttft = time.perf_counter() - t0
             chunks += 1
             acc.append(token)
             yield token
+            
         total = time.perf_counter() - t0
         tps = chunks / total if total > 0 else 0
         print(
