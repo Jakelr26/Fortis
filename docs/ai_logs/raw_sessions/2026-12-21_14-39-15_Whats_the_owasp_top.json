@@ -1,0 +1,83 @@
+{
+  "sessionId": "b817f838-bf53-4771-b50b-31395b0438e5",
+  "title": "Whats the owasp top 10 ",
+  "workspaceDirectory": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis",
+  "history": [
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Whats the owasp top 10 "
+          }
+        ],
+        "id": "b9f2833d-3404-44c0-b9b0-47fb44105dcc"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Whats the owasp top 10 "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "a4f9f4fd-7c8f-49d8-8a2d-33a4f5451198",
+        "role": "assistant",
+        "content": ""
+      },
+      "contextItems": [],
+      "isGatheringContext": false
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "whats the owasp top 10"
+          }
+        ],
+        "id": "0737085c-e57a-4c15-b8d3-818329115a51"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "whats the owasp top 10"
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "5368319d-9617-4105-88c3-72d35dd78a1e",
+        "role": "assistant",
+        "content": "The **OWASP Top 10** is a publicly available list of critical web security risks published by the Open Web Application Security Project (OWASP). It represents a consensus of research findings and industry experience regarding web application security vulnerabilities that are most prevalent or dangerous.\n\nWhile the specific wording changes slightly between editions (v2, v3, and v4), the core categories remain similar. Here is the list based on **OWASP Top 10 (2021)**, which is the current standard:\n\n### OWASP Top 10 (2021)\n\n1.  **Broken Access Control**\n    *   Also known as IDOR (Insecure Direct Object References).\n    *   **Issue:** Applications often fail to restrict access based on identity and authentication, or they don't enforce proper authorization checks. This allows attackers to access resources or actions not intended for them (e.g., viewing another user's profile data).\n2.  **Cryptographic Failures**\n    *   **Issue:** Sensitive data is transmitted or stored without adequate protection. Examples include sending data over HTTP instead of HTTPS, storing passwords in plain text, or using weak encryption algorithms.\n3.  **Injection**\n    *   This remains a top risk.\n    *   **Issue:** User input is sent to interpreters (SQL parsers, command shells) without proper sanitization/escaping. Common types include SQL Injection, Command Injection, and NoSQL Injection.\n4.  **Insecure Design**\n    *   Introduced as a new category in v3.2 to elevate from just code to architectural flaws.\n    *   **Issue:** Flaws in the security architecture or design phase of software (e.g., lack of data classification, trust boundaries defined too late). It emphasizes that bad security is often planned, not just implemented poorly.\n5.  **Security Misconfiguration**\n    *"
+      },
+      "contextItems": [],
+      "isGatheringContext": false
+    }
+  ],
+  "mode": "chat",
+  "chatModelTitle": "Qwen 3.5 9B"
+}

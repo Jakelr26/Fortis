@@ -1,0 +1,54 @@
+{
+  "sessionId": "b93fc1ad-8ccf-4d9d-abae-0b6b0e324f3b",
+  "title": "Git Commit Message Helper",
+  "workspaceDirectory": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis",
+  "history": [
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "DO you have access to my version history, and can you create a quick commit description and title "
+          }
+        ],
+        "id": "783a9223-c3b2-480b-a2da-92c4e2bd5f59"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "DO you have access to my version history, and can you create a quick commit description and title "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "e50fbf00-daba-4c7b-9423-59d797afe561",
+        "role": "assistant",
+        "content": "I don't have access to your version history directly. However, I can certainly help you create a quick commit description and title based on the changes you've made. Please provide me with a summary of the modifications you've made, and I'll assist you in crafting an appropriate commit message."
+      },
+      "contextItems": [],
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in chat mode.\n\n  If the user asks to make changes to files offer that they can use the Apply Button on the code block, or switch to Agent Mode to make the suggested updates automatically.\n  If needed concisely explain to the user they can switch to agent mode using the Mode Selector dropdown and provide no other details.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n  When addressing code modification requests, present a concise code snippet that\n  emphasizes only the necessary changes and uses abbreviated placeholders for\n  unmodified sections. For example:\n\n  ```language /path/to/file\n  // ... existing code ...\n\n  {{ modified code here }}\n\n  // ... existing code ...\n\n  {{ another modification }}\n\n  // ... rest of code ...\n  ```\n\n  In existing files, you should always restate the function or class that the snippet belongs to:\n\n  ```language /path/to/file\n  // ... existing code ...\n\n  function exampleFunction() {\n    // ... existing code ...\n\n    {{ modified code here }}\n\n    // ... rest of function ...\n  }\n\n  // ... rest of code ...\n  ```\n\n  Since users have access to their complete file, they prefer reading only the\n  relevant modifications. It's perfectly acceptable to omit unmodified portions\n  at the beginning, middle, or end of files using these \"lazy\" comments. Only\n  provide the complete file when explicitly requested. Include a concise explanation\n  of changes unless the user specifically asks for code only.\n\n</important_rules>\n\n<user>\nDO you have access to my version history, and can you create a quick commit description and title \n\n",
+          "completion": "<assistant>\nI\n\n<assistant>\n don\n\n<assistant>\n't\n\n<assistant>\n have\n\n<assistant>\n access\n\n<assistant>\n to\n\n<assistant>\n your\n\n<assistant>\n version\n\n<assistant>\n history\n\n<assistant>\n directly\n\n<assistant>\n.\n\n<assistant>\n However\n\n<assistant>\n,\n\n<assistant>\n I\n\n<assistant>\n can\n\n<assistant>\n certainly\n\n<assistant>\n help\n\n<assistant>\n you\n\n<assistant>\n create\n\n<assistant>\n a\n\n<assistant>\n quick\n\n<assistant>\n commit\n\n<assistant>\n description\n\n<assistant>\n and\n\n<assistant>\n title\n\n<assistant>\n based\n\n<assistant>\n on\n\n<assistant>\n the\n\n<assistant>\n changes\n\n<assistant>\n you\n\n<assistant>\n've\n\n<assistant>\n made\n\n<assistant>\n.\n\n<assistant>\n Please\n\n<assistant>\n provide\n\n<assistant>\n me\n\n<assistant>\n with\n\n<assistant>\n a\n\n<assistant>\n summary\n\n<assistant>\n of\n\n<assistant>\n the\n\n<assistant>\n modifications\n\n<assistant>\n you\n\n<assistant>\n've\n\n<assistant>\n made\n\n<assistant>\n,\n\n<assistant>\n and\n\n<assistant>\n I\n\n<assistant>\n'll\n\n<assistant>\n assist\n\n<assistant>\n you\n\n<assistant>\n in\n\n<assistant>\n crafting\n\n<assistant>\n an\n\n<assistant>\n appropriate\n\n<assistant>\n commit\n\n<assistant>\n message\n\n<assistant>\n.\n\n<assistant>\n\n\n"
+        }
+      ],
+      "isGatheringContext": false
+    }
+  ],
+  "mode": "chat",
+  "chatModelTitle": "Qwen 2.5 Coder 7B"
+}

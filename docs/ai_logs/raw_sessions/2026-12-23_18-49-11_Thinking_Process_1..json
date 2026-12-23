@@ -1,0 +1,579 @@
+{
+  "sessionId": "7ea2b520-e3c5-4a06-ba35-10583c251a2b",
+  "title": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *",
+  "workspaceDirectory": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis",
+  "history": [
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Please use the below to create a propper merge request:\nCommits on Dec 9, 2026\nFixing setup engine + cleanup for the night\nrigistered the cuda and llama_cppp dirs and loaded them in engine/__innit__.py Updated setup.ps1 - sorts the cuda wheel with a fall back Isolated the tests so they dont mess up the appdata/fortis sqllite db more synlogs for the AI for evidence"
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed 2 weeks ago\nCommits on Dec 14, 2026\nAdd guest lecture notes and QA findings\nDocument the Fortis guest lecture and add follow-up issues for GPU-less testing and report generation. Update the process document."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed last week\nCommits on Dec 15, 2026\nFix SecurityReport framework validation and document Stage 2 baseline…\n… findings  - Diagnosed and resolved intermittent Pydantic ValidationError (literal_error) during DOCX report generation when findings mapped to seeded frameworks outside the original 3-value Literal (e.g., CIS_BENCHMARKS and PCI_DSS). - Expanded FrameworkName in core/reports/schema.py to support all 12 seeded framework definitions in core/frameworks/ (including filename-stem and loader key variants) as well as SOC_PLAYBOOKS for upcoming Stage 3 dataset integration. - Verified the schema fix against the exact failing payload structure and confirmed all offline unit tests in desktop/tests/ pass without regression. - Documented Stage 2 baseline validation results across Labs P2, P3, and Lab 4, identifying context-window exhaustion (n_ctx = 8192) and transcript self-anchoring when switching analyst personas without clearing chat history."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed last week\nCommits on Dec 19, 2026\nAdd SOC playbooks framework data\nRegister SOC playbooks as a supported framework and add MITRE ATT&CK-aligned incident response guidance. Update the improvement ideas and process documentation."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed 4 days ago\nCommits on Dec 21, 2026\nAdd security indicator enrichment utilities\nAdd a module to extract security indicators and enrich MITRE ATT&CK references, plus a sample test. Also log chat streaming performance, update the expected framework list, bump the CPU llama.cpp wheel, and revise planning documentation."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed 2 days ago\nImprove security indicator enrichment\nFix local MITRE data loading and refine detection of domains, hashes, CVEs, and ATT&CK IDs. Include full MITRE descriptions and retain other indicators alongside MITRE matches. Update process documentation."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed 2 days ago\nCommits on Dec 22, 2026\nAdd security indicator enrichment to chat\nEnrich chat prompts with detected security indicators and add guidance for handling hashes, including VirusTotal and OPSEC considerations. Update the improvement notes and process document."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed yesterday\nAdd automated evaluation harness\nAdd a script to query Fortis with evaluation harness, measure response performance, and validate framework citations. Include sample results and update the improvement notes to mark the harness complete."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed yesterday\nCommits on Dec 23, 2026\nAdd pinned context guard to chat\nTrack pinned and IOC context, prune low-priority history when prompts exceed budget, and expose pinned items through an export endpoint. Updates the process documentation."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed 2 hours ago\nAdd SOC triage and escalation workflow\nAdds a SOC Triage role that streams a management escalation brief after technical triage, plus UI support for pinning critical facts and clearer context-trimming notices."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Jakelr26 committed\nIn mark down that is "
+          }
+        ],
+        "id": "59d1d0e1-ea6d-4ee6-bfcc-66011effc729"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Please use the below to create a propper merge request:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Commits on Dec 9, 2026"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fixing setup engine + cleanup for the night"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "rigistered the cuda and llama_cppp dirs and loaded them in engine/__innit__.py Updated setup.ps1 - sorts the cuda wheel with a fall back Isolated the tests so they dont mess up the appdata/fortis sqllite db more synlogs for the AI for evidence"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed 2 weeks ago"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Commits on Dec 14, 2026"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add guest lecture notes and QA findings"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Document the Fortis guest lecture and add follow-up issues for GPU-less testing and report generation. Update the process document."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed last week"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Commits on Dec 15, 2026"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix SecurityReport framework validation and document Stage 2 baseline…"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "… findings  - Diagnosed and resolved intermittent Pydantic ValidationError (literal_error) during DOCX report generation when findings mapped to seeded frameworks outside the original 3-value Literal (e.g., CIS_BENCHMARKS and PCI_DSS). - Expanded FrameworkName in core/reports/schema.py to support all 12 seeded framework definitions in core/frameworks/ (including filename-stem and loader key variants) as well as SOC_PLAYBOOKS for upcoming Stage 3 dataset integration. - Verified the schema fix against the exact failing payload structure and confirmed all offline unit tests in desktop/tests/ pass without regression. - Documented Stage 2 baseline validation results across Labs P2, P3, and Lab 4, identifying context-window exhaustion (n_ctx = 8192) and transcript self-anchoring when switching analyst personas without clearing chat history."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed last week"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Commits on Dec 19, 2026"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add SOC playbooks framework data"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Register SOC playbooks as a supported framework and add MITRE ATT&CK-aligned incident response guidance. Update the improvement ideas and process documentation."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed 4 days ago"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Commits on Dec 21, 2026"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add security indicator enrichment utilities"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add a module to extract security indicators and enrich MITRE ATT&CK references, plus a sample test. Also log chat streaming performance, update the expected framework list, bump the CPU llama.cpp wheel, and revise planning documentation."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed 2 days ago"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Improve security indicator enrichment"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix local MITRE data loading and refine detection of domains, hashes, CVEs, and ATT&CK IDs. Include full MITRE descriptions and retain other indicators alongside MITRE matches. Update process documentation."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed 2 days ago"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Commits on Dec 22, 2026"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add security indicator enrichment to chat"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Enrich chat prompts with detected security indicators and add guidance for handling hashes, including VirusTotal and OPSEC considerations. Update the improvement notes and process document."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed yesterday"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add automated evaluation harness"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add a script to query Fortis with evaluation harness, measure response performance, and validate framework citations. Include sample results and update the improvement notes to mark the harness complete."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed yesterday"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Commits on Dec 23, 2026"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add pinned context guard to chat"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Track pinned and IOC context, prune low-priority history when prompts exceed budget, and expose pinned items through an export endpoint. Updates the process documentation."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed 2 hours ago"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Add SOC triage and escalation workflow"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Adds a SOC Triage role that streams a management escalation brief after technical triage, plus UI support for pinning critical facts and clearer context-trimming notices."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "attrs": {
+              "src": "https://avatars.githubusercontent.com/u/146326562?s=40&v=4",
+              "alt": "@Jakelr26",
+              "title": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Jakelr26 committed"
+              }
+            ]
+          },
+          {
+            "type": "paragraph"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In mark down that is "
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "0259600e-aed3-45a9-bf77-5c24ee3da9fe",
+        "role": "assistant",
+        "content": "# Merge Request: Fortis v0.9 \"Security Enrichment & SOC Workflow\"\n\n## Summary\nThis merge request incorporates the latest developments in the Fortis AI Security Platform, focusing on robust security indicator enrichment, SOC triage workflows, framework expansion (including SOC Playbooks and MITRE ATT&CK), and context management improvements. Key changes include the integration of MITRE data loaders, automated evaluation harnesses, pinned context guards for chat, and documentation updates reflecting Stage 2 baseline findings and upcoming Stage 3 integrations.\n\n## Proposed Changes\nThe following commits should be merged:\n\n### Dec 9, 2026 (Cleanup & Infrastructure)\n*   **Setup Engine Fix:** Corrected engine initialization to properly register `cuda` and `llama_cpp` directories within `engine/__init__.py`.\n*   **Deployment Script Update:** Modified `setup.ps1` to sort CUDA wheels with a fallback mechanism.\n*   **Test Isolation:** Refactored tests to prevent contamination of the AppData/SQLite database.\n*   **Logging:** Increased logging verbosity for AI interactions to capture evidence trails.\n\n### Dec 14, 2026 (Documentation & QA)\n*   **Guest Lecture Notes:** Added documentation regarding the Fortis guest lecture.\n*   **Process Update:** Updated process documents with follow-up items for GPU-less testing and report generation.\n\n### Dec 15, 2026 (Security Report Framework & Validation)\n*   **Pydantic Schema Fix:** Resolved intermittent `ValidationError` during DOCX report generation caused by mapping findings to frameworks outside the original Literal (e.g., `CIS_BENCHMARKS`, `PCI_DSS`).\n*   **Schema Expansion:** Updated `core/reports/schema.py` to support all 12 seeded framework definitions in `core/frameworks/` and added `SOC_PLAYBOOKS` for Stage 3 readiness.\n*   **Validation Verification:** Confirmed unit tests pass without regression against the failing payload structure.\n*   **Stage 2 Baseline Doc:** Documented validation results for Labs P2, P3, and Lab 4, noting context-window exhaustion ($n\\_ctx = 8192$) and persona-switching artifacts.\n\n### Dec 19, 2026 (SOC Playbooks)\n*   **Framework Registration:** Registered SOC playbooks as a supported framework with MITRE ATT&CK-aligned incident response guidance.\n*   **Documentation:** Updated improvement ideas and process docs.\n\n### Dec 21, 2026 (Security Indicator Enrichment - Initial)\n*   **Module Addition:** Created utilities to extract security indicators (domains, hashes, CVEs) and enrich MITRE ATT&CK references.\n*   **Performance Logging:** Added chat streaming performance logs.\n*   **Updates:** Bumped CPU `llama.cpp` wheel and revised planning documentation.\n\n### Dec 21-22, 2026 (Security Indicator Enrichment - Refinement & Integration)\n*   **Local Data Loading:** Fixed local MITRE data loading and refined detection logic to retain non-MITRE indicators alongside matches.\n*   **Chat Integration:** Enabled security indicator enrichment in chat prompts, adding specific guidance for hashes, VirusTotal checks, and OPSEC considerations.\n*   **Evaluation Harness:** Added a script to query Fortis, measure response performance, and validate framework citations with sample results.\n\n### Dec 22-23, 2026 (Context Management & SOC Workflow)\n*   **Pinned Context Guard:** Implemented tracking for pinned items and IOC context; added auto-pruning of low-priority history when prompts exceed the budget. Exposed pinned items via an export endpoint.\n*   **SOC Triage Role:** Added a new workflow role that streams management escalation briefs after technical triage, complete with UI support for pinning critical facts and clearer context-trimming notices.\n\n## Testing Status\n*   ✅ All offline unit tests in `desktop/tests/` pass without regression.\n*   ✅ Pydantic schema fix verified against exact failing payload structures.\n*   ✅ Automated evaluation harness included with sample results demonstrating performance metrics and framework citation accuracy.\n\n## Impact Assessment\nThis update significantly enhances the platform's security analysis capabilities by integrating MITRE ATT&CK data, improving report generation stability, and introducing essential SOC triage workflows. It also addresses critical memory management issues (context window exhaustion) that were identified in previous baseline testing."
+      },
+      "contextItems": [],
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 3.5 9B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in chat mode.\n\n  If the user asks to make changes to files offer that they can use the Apply Button on the code block, or switch to Agent Mode to make the suggested updates automatically.\n  If needed concisely explain to the user they can switch to agent mode using the Mode Selector dropdown and provide no other details.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n  When addressing code modification requests, present a concise code snippet that\n  emphasizes only the necessary changes and uses abbreviated placeholders for\n  unmodified sections. For example:\n\n  ```language /path/to/file\n  // ... existing code ...\n\n  {{ modified code here }}\n\n  // ... existing code ...\n\n  {{ another modification }}\n\n  // ... rest of code ...\n  ```\n\n  In existing files, you should always restate the function or class that the snippet belongs to:\n\n  ```language /path/to/file\n  // ... existing code ...\n\n  function exampleFunction() {\n    // ... existing code ...\n\n    {{ modified code here }}\n\n    // ... rest of function ...\n  }\n\n  // ... rest of code ...\n  ```\n\n  Since users have access to their complete file, they prefer reading only the\n  relevant modifications. It's perfectly acceptable to omit unmodified portions\n  at the beginning, middle, or end of files using these \"lazy\" comments. Only\n  provide the complete file when explicitly requested. Include a concise explanation\n  of changes unless the user specifically asks for code only.\n\n</important_rules>\n\n<user>\nPlease use the below to create a propper merge request:\nCommits on Dec 9, 2026\nFixing setup engine + cleanup for the night\nrigistered the cuda and llama_cppp dirs and loaded them in engine/__innit__.py Updated setup.ps1 - sorts the cuda wheel with a fall back Isolated the tests so they dont mess up the appdata/fortis sqllite db more synlogs for the AI for evidence\nJakelr26 committed 2 weeks ago\nCommits on Dec 14, 2026\nAdd guest lecture notes and QA findings\nDocument the Fortis guest lecture and add follow-up issues for GPU-less testing and report generation. Update the process document.\nJakelr26 committed last week\nCommits on Dec 15, 2026\nFix SecurityReport framework validation and document Stage 2 baseline…\n… findings  - Diagnosed and resolved intermittent Pydantic ValidationError (literal_error) during DOCX report generation when findings mapped to seeded frameworks outside the original 3-value Literal (e.g., CIS_BENCHMARKS and PCI_DSS). - Expanded FrameworkName in core/reports/schema.py to support all 12 seeded framework definitions in core/frameworks/ (including filename-stem and loader key variants) as well as SOC_PLAYBOOKS for upcoming Stage 3 dataset integration. - Verified the schema fix against the exact failing payload structure and confirmed all offline unit tests in desktop/tests/ pass without regression. - Documented Stage 2 baseline validation results across Labs P2, P3, and Lab 4, identifying context-window exhaustion (n_ctx = 8192) and transcript self-anchoring when switching analyst personas without clearing chat history.\nJakelr26 committed last week\nCommits on Dec 19, 2026\nAdd SOC playbooks framework data\nRegister SOC playbooks as a supported framework and add MITRE ATT&CK-aligned incident response guidance. Update the improvement ideas and process documentation.\nJakelr26 committed 4 days ago\nCommits on Dec 21, 2026\nAdd security indicator enrichment utilities\nAdd a module to extract security indicators and enrich MITRE ATT&CK references, plus a sample test. Also log chat streaming performance, update the expected framework list, bump the CPU llama.cpp wheel, and revise planning documentation.\nJakelr26 committed 2 days ago\nImprove security indicator enrichment\nFix local MITRE data loading and refine detection of domains, hashes, CVEs, and ATT&CK IDs. Include full MITRE descriptions and retain other indicators alongside MITRE matches. Update process documentation.\nJakelr26 committed 2 days ago\nCommits on Dec 22, 2026\nAdd security indicator enrichment to chat\nEnrich chat prompts with detected security indicators and add guidance for handling hashes, including VirusTotal and OPSEC considerations. Update the improvement notes and process document.\nJakelr26 committed yesterday\nAdd automated evaluation harness\nAdd a script to query Fortis with evaluation harness, measure response performance, and validate framework citations. Include sample results and update the improvement notes to mark the harness complete.\nJakelr26 committed yesterday\nCommits on Dec 23, 2026\nAdd pinned context guard to chat\nTrack pinned and IOC context, prune low-priority history when prompts exceed budget, and expose pinned items through an export endpoint. Updates the process documentation.\nJakelr26 committed 2 hours ago\nAdd SOC triage and escalation workflow\nAdds a SOC Triage role that streams a management escalation brief after technical triage, plus UI support for pinning critical facts and clearer context-trimming notices.\nJakelr26 committed\nIn mark down that is \n\n",
+          "completion": "<assistant>\n#\n\n<assistant>\n Merge\n\n<assistant>\n Request\n\n<assistant>\n:\n\n<assistant>\n Fort\n\n<assistant>\nis\n\n<assistant>\n v\n\n<assistant>\n0\n\n<assistant>\n.\n\n<assistant>\n9\n\n<assistant>\n \"\n\n<assistant>\nSecurity\n\n<assistant>\n En\n\n<assistant>\nrich\n\n<assistant>\nment\n\n<assistant>\n &\n\n<assistant>\n SOC\n\n<assistant>\n Workflow\n\n<assistant>\n\"\n\n<assistant>\n\n\n##\n\n<assistant>\n Summary\n\n<assistant>\n\nThis\n\n<assistant>\n merge\n\n<assistant>\n request\n\n<assistant>\n incorporates\n\n<assistant>\n the\n\n<assistant>\n latest\n\n<assistant>\n developments\n\n<assistant>\n in\n\n<assistant>\n the\n\n<assistant>\n Fort\n\n<assistant>\nis\n\n<assistant>\n AI\n\n<assistant>\n Security\n\n<assistant>\n Platform\n\n<assistant>\n,\n\n<assistant>\n focusing\n\n<assistant>\n on\n\n<assistant>\n robust\n\n<assistant>\n security\n\n<assistant>\n indicator\n\n<assistant>\n enrichment\n\n<assistant>\n,\n\n<assistant>\n SOC\n\n<assistant>\n tri\n\n<assistant>\nage\n\n<assistant>\n workflows\n\n<assistant>\n,\n\n<assistant>\n framework\n\n<assistant>\n expansion\n\n<assistant>\n (\n\n<assistant>\nincluding\n\n<assistant>\n SOC\n\n<assistant>\n Play\n\n<assistant>\nbooks\n\n<assistant>\n and\n\n<assistant>\n MIT\n\n<assistant>\nRE\n\n<assistant>\n ATT\n\n<assistant>\n&\n\n<assistant>\nCK\n\n<assistant>\n),\n\n<assistant>\n and\n\n<assistant>\n context\n\n<assistant>\n management\n\n<assistant>\n improvements\n\n<assistant>\n.\n\n<assistant>\n Key\n\n<assistant>\n changes\n\n<assistant>\n include\n\n<assistant>\n the\n\n<assistant>\n integration\n\n<assistant>\n of\n\n<assistant>\n MIT\n\n<assistant>\nRE\n\n<assistant>\n data\n\n<assistant>\n loaders\n\n<assistant>\n,\n\n<assistant>\n automated\n\n<assistant>\n evaluation\n\n<assistant>\n harness\n\n<assistant>\nes\n\n<assistant>\n,\n\n<assistant>\n pinned\n\n<assistant>\n context\n\n<assistant>\n guards\n\n<assistant>\n for\n\n<assistant>\n chat\n\n<assistant>\n,\n\n<assistant>\n and\n\n<assistant>\n documentation\n\n<assistant>\n updates\n\n<assistant>\n reflecting\n\n<assistant>\n Stage\n\n<assistant>\n 2\n\n<assistant>\n baseline\n\n<assistant>\n findings\n\n<assistant>\n and\n\n<assistant>\n upcoming\n\n<assistant>\n Stage\n\n<assistant>\n 3\n\n<assistant>\n integr\n\n<assistant>\nations\n\n<assistant>\n.\n\n<assistant>\n\n\n##\n\n<assistant>\n Proposed\n\n<assistant>\n Changes\n\n<assistant>\n\nThe\n\n<assistant>\n following\n\n<assistant>\n commits\n\n<assistant>\n should\n\n<assistant>\n be\n\n<assistant>\n merged\n\n<assistant>\n:\n\n<assistant>\n\n\n###\n\n<assistant>\n Dec\n\n<assistant>\n 9\n\n<assistant>\n,\n\n<assistant>\n 2\n\n<assistant>\n0\n\n<assistant>\n2\n\n<assistant>\n6\n\n<assistant>\n (\n\n<assistant>\nCleanup\n\n<assistant>\n &\n\n<assistant>\n Infrastructure\n\n<assistant>\n)\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nSetup\n\n<assistant>\n Engine\n\n<assistant>\n Fix\n\n<assistant>\n:**\n\n<assistant>\n Correct\n\n<assistant>\ned\n\n<assistant>\n engine\n\n<assistant>\n initialization\n\n<assistant>\n to\n\n<assistant>\n properly\n\n<assistant>\n register\n\n<assistant>\n `\n\n<assistant>\ncuda\n\n<assistant>\n`\n\n<assistant>\n and\n\n<assistant>\n `\n\n<assistant>\nll\n\n<assistant>\nama\n\n<assistant>\n_cpp\n\n<assistant>\n`\n\n<assistant>\n directories\n\n<assistant>\n within\n\n<assistant>\n `\n\n<assistant>\nengine\n\n<assistant>\n/__\n\n<assistant>\ninit\n\n<assistant>\n__.\n\n<assistant>\npy\n\n<assistant>\n`.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nDeployment\n\n<assistant>\n Script\n\n<assistant>\n Update\n\n<assistant>\n:**\n\n<assistant>\n Modified\n\n<assistant>\n `\n\n<assistant>\nsetup\n\n<assistant>\n.ps\n\n<assistant>\n1\n\n<assistant>\n`\n\n<assistant>\n to\n\n<assistant>\n sort\n\n<assistant>\n CUDA\n\n<assistant>\n wheels\n\n<assistant>\n with\n\n<assistant>\n a\n\n<assistant>\n fallback\n\n<assistant>\n mechanism\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nTest\n\n<assistant>\n Is\n\n<assistant>\nolation\n\n<assistant>\n:**\n\n<assistant>\n Ref\n\n<assistant>\nact\n\n<assistant>\nored\n\n<assistant>\n tests\n\n<assistant>\n to\n\n<assistant>\n prevent\n\n<assistant>\n contamination\n\n<assistant>\n of\n\n<assistant>\n the\n\n<assistant>\n App\n\n<assistant>\nData\n\n<assistant>\n/\n\n<assistant>\nSQLite\n\n<assistant>\n database\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nLogging\n\n<assistant>\n:**\n\n<assistant>\n Increased\n\n<assistant>\n logging\n\n<assistant>\n verbosity\n\n<assistant>\n for\n\n<assistant>\n AI\n\n<assistant>\n interactions\n\n<assistant>\n to\n\n<assistant>\n capture\n\n<assistant>\n evidence\n\n<assistant>\n trails\n\n<assistant>\n.\n\n<assistant>\n\n\n###\n\n<assistant>\n Dec\n\n<assistant>\n 1\n\n<assistant>\n4\n\n<assistant>\n,\n\n<assistant>\n 2\n\n<assistant>\n0\n\n<assistant>\n2\n\n<assistant>\n6\n\n<assistant>\n (\n\n<assistant>\nDocumentation\n\n<assistant>\n &\n\n<assistant>\n QA\n\n<assistant>\n)\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nGuest\n\n<assistant>\n Lecture\n\n<assistant>\n Notes\n\n<assistant>\n:**\n\n<assistant>\n Added\n\n<assistant>\n documentation\n\n<assistant>\n regarding\n\n<assistant>\n the\n\n<assistant>\n Fort\n\n<assistant>\nis\n\n<assistant>\n guest\n\n<assistant>\n lecture\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nProcess\n\n<assistant>\n Update\n\n<assistant>\n:**\n\n<assistant>\n Updated\n\n<assistant>\n process\n\n<assistant>\n documents\n\n<assistant>\n with\n\n<assistant>\n follow\n\n<assistant>\n-up\n\n<assistant>\n items\n\n<assistant>\n for\n\n<assistant>\n GPU\n\n<assistant>\n-less\n\n<assistant>\n testing\n\n<assistant>\n and\n\n<assistant>\n report\n\n<assistant>\n generation\n\n<assistant>\n.\n\n<assistant>\n\n\n###\n\n<assistant>\n Dec\n\n<assistant>\n 1\n\n<assistant>\n5\n\n<assistant>\n,\n\n<assistant>\n 2\n\n<assistant>\n0\n\n<assistant>\n2\n\n<assistant>\n6\n\n<assistant>\n (\n\n<assistant>\nSecurity\n\n<assistant>\n Report\n\n<assistant>\n Framework\n\n<assistant>\n &\n\n<assistant>\n Validation\n\n<assistant>\n)\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nPy\n\n<assistant>\nd\n\n<assistant>\nantic\n\n<assistant>\n Schema\n\n<assistant>\n Fix\n\n<assistant>\n:**\n\n<assistant>\n Res\n\n<assistant>\nolved\n\n<assistant>\n intermittent\n\n<assistant>\n `\n\n<assistant>\nValidationError\n\n<assistant>\n`\n\n<assistant>\n during\n\n<assistant>\n DOC\n\n<assistant>\nX\n\n<assistant>\n report\n\n<assistant>\n generation\n\n<assistant>\n caused\n\n<assistant>\n by\n\n<assistant>\n mapping\n\n<assistant>\n findings\n\n<assistant>\n to\n\n<assistant>\n frameworks\n\n<assistant>\n outside\n\n<assistant>\n the\n\n<assistant>\n original\n\n<assistant>\n Literal\n\n<assistant>\n (\n\n<assistant>\ne\n\n<assistant>\n.g\n\n<assistant>\n.,\n\n<assistant>\n `\n\n<assistant>\nC\n\n<assistant>\nIS\n\n<assistant>\n_B\n\n<assistant>\nENCHMARK\n\n<assistant>\nS\n\n<assistant>\n`,\n\n<assistant>\n `\n\n<assistant>\nPCI\n\n<assistant>\n_D\n\n<assistant>\nSS\n\n<assistant>\n`).\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nSchema\n\n<assistant>\n Expansion\n\n<assistant>\n:**\n\n<assistant>\n Updated\n\n<assistant>\n `\n\n<assistant>\ncore\n\n<assistant>\n/re\n\n<assistant>\nports\n\n<assistant>\n/schema\n\n<assistant>\n.py\n\n<assistant>\n`\n\n<assistant>\n to\n\n<assistant>\n support\n\n<assistant>\n all\n\n<assistant>\n 1\n\n<assistant>\n2\n\n<assistant>\n seeded\n\n<assistant>\n framework\n\n<assistant>\n definitions\n\n<assistant>\n in\n\n<assistant>\n `\n\n<assistant>\ncore\n\n<assistant>\n/framework\n\n<assistant>\ns\n\n<assistant>\n/\n\n<assistant>\n`\n\n<assistant>\n and\n\n<assistant>\n added\n\n<assistant>\n `\n\n<assistant>\nSOC\n\n<assistant>\n_PLAY\n\n<assistant>\nBOOK\n\n<assistant>\nS\n\n<assistant>\n`\n\n<assistant>\n for\n\n<assistant>\n Stage\n\n<assistant>\n 3\n\n<assistant>\n readiness\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nValidation\n\n<assistant>\n Verification\n\n<assistant>\n:**\n\n<assistant>\n Conf\n\n<assistant>\nirmed\n\n<assistant>\n unit\n\n<assistant>\n tests\n\n<assistant>\n pass\n\n<assistant>\n without\n\n<assistant>\n regression\n\n<assistant>\n against\n\n<assistant>\n the\n\n<assistant>\n failing\n\n<assistant>\n payload\n\n<assistant>\n structure\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nStage\n\n<assistant>\n 2\n\n<assistant>\n Bas\n\n<assistant>\neline\n\n<assistant>\n Doc\n\n<assistant>\n:**\n\n<assistant>\n Document\n\n<assistant>\ned\n\n<assistant>\n validation\n\n<assistant>\n results\n\n<assistant>\n for\n\n<assistant>\n Labs\n\n<assistant>\n P\n\n<assistant>\n2\n\n<assistant>\n,\n\n<assistant>\n P\n\n<assistant>\n3\n\n<assistant>\n,\n\n<assistant>\n and\n\n<assistant>\n Lab\n\n<assistant>\n 4\n\n<assistant>\n,\n\n<assistant>\n noting\n\n<assistant>\n context\n\n<assistant>\n-window\n\n<assistant>\n exhaustion\n\n<assistant>\n ($\n\n<assistant>\nn\n\n<assistant>\n\\_\n\n<assistant>\nctx\n\n<assistant>\n =\n\n<assistant>\n 8\n\n<assistant>\n1\n\n<assistant>\n9\n\n<assistant>\n2\n\n<assistant>\n$\n\n<assistant>\n)\n\n<assistant>\n and\n\n<assistant>\n persona\n\n<assistant>\n-switch\n\n<assistant>\ning\n\n<assistant>\n artifacts\n\n<assistant>\n.\n\n<assistant>\n\n\n###\n\n<assistant>\n Dec\n\n<assistant>\n 1\n\n<assistant>\n9\n\n<assistant>\n,\n\n<assistant>\n 2\n\n<assistant>\n0\n\n<assistant>\n2\n\n<assistant>\n6\n\n<assistant>\n (\n\n<assistant>\nSOC\n\n<assistant>\n Play\n\n<assistant>\nbooks\n\n<assistant>\n)\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nFramework\n\n<assistant>\n Registration\n\n<assistant>\n:**\n\n<assistant>\n Registered\n\n<assistant>\n SOC\n\n<assistant>\n play\n\n<assistant>\nbooks\n\n<assistant>\n as\n\n<assistant>\n a\n\n<assistant>\n supported\n\n<assistant>\n framework\n\n<assistant>\n with\n\n<assistant>\n MIT\n\n<assistant>\nRE\n\n<assistant>\n ATT\n\n<assistant>\n&\n\n<assistant>\nCK\n\n<assistant>\n-aligned\n\n<assistant>\n incident\n\n<assistant>\n response\n\n<assistant>\n guidance\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nDocumentation\n\n<assistant>\n:**\n\n<assistant>\n Updated\n\n<assistant>\n improvement\n\n<assistant>\n ideas\n\n<assistant>\n and\n\n<assistant>\n process\n\n<assistant>\n docs\n\n<assistant>\n.\n\n<assistant>\n\n\n###\n\n<assistant>\n Dec\n\n<assistant>\n 2\n\n<assistant>\n1\n\n<assistant>\n,\n\n<assistant>\n 2\n\n<assistant>\n0\n\n<assistant>\n2\n\n<assistant>\n6\n\n<assistant>\n (\n\n<assistant>\nSecurity\n\n<assistant>\n Indicator\n\n<assistant>\n En\n\n<assistant>\nrich\n\n<assistant>\nment\n\n<assistant>\n -\n\n<assistant>\n Initial\n\n<assistant>\n)\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nModule\n\n<assistant>\n Addition\n\n<assistant>\n:**\n\n<assistant>\n Created\n\n<assistant>\n utilities\n\n<assistant>\n to\n\n<assistant>\n extract\n\n<assistant>\n security\n\n<assistant>\n indicators\n\n<assistant>\n (\n\n<assistant>\ndomains\n\n<assistant>\n,\n\n<assistant>\n hashes\n\n<assistant>\n,\n\n<assistant>\n CVE\n\n<assistant>\ns\n\n<assistant>\n)\n\n<assistant>\n and\n\n<assistant>\n enrich\n\n<assistant>\n MIT\n\n<assistant>\nRE\n\n<assistant>\n ATT\n\n<assistant>\n&\n\n<assistant>\nCK\n\n<assistant>\n references\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nPerformance\n\n<assistant>\n Logging\n\n<assistant>\n:**\n\n<assistant>\n Added\n\n<assistant>\n chat\n\n<assistant>\n streaming\n\n<assistant>\n performance\n\n<assistant>\n logs\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nUpdates\n\n<assistant>\n:**\n\n<assistant>\n B\n\n<assistant>\numped\n\n<assistant>\n CPU\n\n<assistant>\n `\n\n<assistant>\nll\n\n<assistant>\nama\n\n<assistant>\n.cpp\n\n<assistant>\n`\n\n<assistant>\n wheel\n\n<assistant>\n and\n\n<assistant>\n revised\n\n<assistant>\n planning\n\n<assistant>\n documentation\n\n<assistant>\n.\n\n<assistant>\n\n\n###\n\n<assistant>\n Dec\n\n<assistant>\n 2\n\n<assistant>\n1\n\n<assistant>\n-\n\n<assistant>\n2\n\n<assistant>\n2\n\n<assistant>\n,\n\n<assistant>\n 2\n\n<assistant>\n0\n\n<assistant>\n2\n\n<assistant>\n6\n\n<assistant>\n (\n\n<assistant>\nSecurity\n\n<assistant>\n Indicator\n\n<assistant>\n En\n\n<assistant>\nrich\n\n<assistant>\nment\n\n<assistant>\n -\n\n<assistant>\n Ref\n\n<assistant>\ninement\n\n<assistant>\n &\n\n<assistant>\n Integration\n\n<assistant>\n)\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nLocal\n\n<assistant>\n Data\n\n<assistant>\n Loading\n\n<assistant>\n:**\n\n<assistant>\n Fixed\n\n<assistant>\n local\n\n<assistant>\n MIT\n\n<assistant>\nRE\n\n<assistant>\n data\n\n<assistant>\n loading\n\n<assistant>\n and\n\n<assistant>\n refined\n\n<assistant>\n detection\n\n<assistant>\n logic\n\n<assistant>\n to\n\n<assistant>\n retain\n\n<assistant>\n non\n\n<assistant>\n-M\n\n<assistant>\nIT\n\n<assistant>\nRE\n\n<assistant>\n indicators\n\n<assistant>\n alongside\n\n<assistant>\n matches\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nChat\n\n<assistant>\n Integration\n\n<assistant>\n:**\n\n<assistant>\n Enabled\n\n<assistant>\n security\n\n<assistant>\n indicator\n\n<assistant>\n enrichment\n\n<assistant>\n in\n\n<assistant>\n chat\n\n<assistant>\n prompts\n\n<assistant>\n,\n\n<assistant>\n adding\n\n<assistant>\n specific\n\n<assistant>\n guidance\n\n<assistant>\n for\n\n<assistant>\n hashes\n\n<assistant>\n,\n\n<assistant>\n Virus\n\n<assistant>\nTotal\n\n<assistant>\n checks\n\n<assistant>\n,\n\n<assistant>\n and\n\n<assistant>\n OP\n\n<assistant>\nSEC\n\n<assistant>\n considerations\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nEvaluation\n\n<assistant>\n Harness\n\n<assistant>\n:**\n\n<assistant>\n Added\n\n<assistant>\n a\n\n<assistant>\n script\n\n<assistant>\n to\n\n<assistant>\n query\n\n<assistant>\n Fort\n\n<assistant>\nis\n\n<assistant>\n,\n\n<assistant>\n measure\n\n<assistant>\n response\n\n<assistant>\n performance\n\n<assistant>\n,\n\n<assistant>\n and\n\n<assistant>\n validate\n\n<assistant>\n framework\n\n<assistant>\n citations\n\n<assistant>\n with\n\n<assistant>\n sample\n\n<assistant>\n results\n\n<assistant>\n.\n\n<assistant>\n\n\n###\n\n<assistant>\n Dec\n\n<assistant>\n 2\n\n<assistant>\n2\n\n<assistant>\n-\n\n<assistant>\n2\n\n<assistant>\n3\n\n<assistant>\n,\n\n<assistant>\n 2\n\n<assistant>\n0\n\n<assistant>\n2\n\n<assistant>\n6\n\n<assistant>\n (\n\n<assistant>\nContext\n\n<assistant>\n Management\n\n<assistant>\n &\n\n<assistant>\n SOC\n\n<assistant>\n Workflow\n\n<assistant>\n)\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nP\n\n<assistant>\ninned\n\n<assistant>\n Context\n\n<assistant>\n Guard\n\n<assistant>\n:**\n\n<assistant>\n Implemented\n\n<assistant>\n tracking\n\n<assistant>\n for\n\n<assistant>\n pinned\n\n<assistant>\n items\n\n<assistant>\n and\n\n<assistant>\n IOC\n\n<assistant>\n context\n\n<assistant>\n;\n\n<assistant>\n added\n\n<assistant>\n auto\n\n<assistant>\n-pr\n\n<assistant>\nuning\n\n<assistant>\n of\n\n<assistant>\n low\n\n<assistant>\n-p\n\n<assistant>\nriority\n\n<assistant>\n history\n\n<assistant>\n when\n\n<assistant>\n prompts\n\n<assistant>\n exceed\n\n<assistant>\n the\n\n<assistant>\n budget\n\n<assistant>\n.\n\n<assistant>\n Ex\n\n<assistant>\nposed\n\n<assistant>\n pinned\n\n<assistant>\n items\n\n<assistant>\n via\n\n<assistant>\n an\n\n<assistant>\n export\n\n<assistant>\n endpoint\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   **\n\n<assistant>\nSOC\n\n<assistant>\n T\n\n<assistant>\nriage\n\n<assistant>\n Role\n\n<assistant>\n:**\n\n<assistant>\n Added\n\n<assistant>\n a\n\n<assistant>\n new\n\n<assistant>\n workflow\n\n<assistant>\n role\n\n<assistant>\n that\n\n<assistant>\n streams\n\n<assistant>\n management\n\n<assistant>\n escalation\n\n<assistant>\n brief\n\n<assistant>\ns\n\n<assistant>\n after\n\n<assistant>\n technical\n\n<assistant>\n tri\n\n<assistant>\nage\n\n<assistant>\n,\n\n<assistant>\n complete\n\n<assistant>\n with\n\n<assistant>\n UI\n\n<assistant>\n support\n\n<assistant>\n for\n\n<assistant>\n pin\n\n<assistant>\nning\n\n<assistant>\n critical\n\n<assistant>\n facts\n\n<assistant>\n and\n\n<assistant>\n clearer\n\n<assistant>\n context\n\n<assistant>\n-tr\n\n<assistant>\nimming\n\n<assistant>\n notices\n\n<assistant>\n.\n\n<assistant>\n\n\n##\n\n<assistant>\n Testing\n\n<assistant>\n Status\n\n<assistant>\n\n*\n\n<assistant>\n   ✅\n\n<assistant>\n All\n\n<assistant>\n offline\n\n<assistant>\n unit\n\n<assistant>\n tests\n\n<assistant>\n in\n\n<assistant>\n `\n\n<assistant>\ndesktop\n\n<assistant>\n/tests\n\n<assistant>\n/\n\n<assistant>\n`\n\n<assistant>\n pass\n\n<assistant>\n without\n\n<assistant>\n regression\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   ✅\n\n<assistant>\n Py\n\n<assistant>\nd\n\n<assistant>\nantic\n\n<assistant>\n schema\n\n<assistant>\n fix\n\n<assistant>\n verified\n\n<assistant>\n against\n\n<assistant>\n exact\n\n<assistant>\n failing\n\n<assistant>\n payload\n\n<assistant>\n structures\n\n<assistant>\n.\n\n<assistant>\n\n*\n\n<assistant>\n   ✅\n\n<assistant>\n Automated\n\n<assistant>\n evaluation\n\n<assistant>\n harness\n\n<assistant>\n included\n\n<assistant>\n with\n\n<assistant>\n sample\n\n<assistant>\n results\n\n<assistant>\n demonstrating\n\n<assistant>\n performance\n\n<assistant>\n metrics\n\n<assistant>\n and\n\n<assistant>\n framework\n\n<assistant>\n citation\n\n<assistant>\n accuracy\n\n<assistant>\n.\n\n<assistant>\n\n\n##\n\n<assistant>\n Impact\n\n<assistant>\n Assessment\n\n<assistant>\n\nThis\n\n<assistant>\n update\n\n<assistant>\n significantly\n\n<assistant>\n enhances\n\n<assistant>\n the\n\n<assistant>\n platform\n\n<assistant>\n's\n\n<assistant>\n security\n\n<assistant>\n analysis\n\n<assistant>\n capabilities\n\n<assistant>\n by\n\n<assistant>\n integrating\n\n<assistant>\n MIT\n\n<assistant>\nRE\n\n<assistant>\n ATT\n\n<assistant>\n&\n\n<assistant>\nCK\n\n<assistant>\n data\n\n<assistant>\n,\n\n<assistant>\n improving\n\n<assistant>\n report\n\n<assistant>\n generation\n\n<assistant>\n stability\n\n<assistant>\n,\n\n<assistant>\n and\n\n<assistant>\n introducing\n\n<assistant>\n essential\n\n<assistant>\n SOC\n\n<assistant>\n tri\n\n<assistant>\nage\n\n<assistant>\n workflows\n\n<assistant>\n.\n\n<assistant>\n It\n\n<assistant>\n also\n\n<assistant>\n addresses\n\n<assistant>\n critical\n\n<assistant>\n memory\n\n<assistant>\n management\n\n<assistant>\n issues\n\n<assistant>\n (\n\n<assistant>\ncontext\n\n<assistant>\n window\n\n<assistant>\n exhaustion\n\n<assistant>\n)\n\n<assistant>\n that\n\n<assistant>\n were\n\n<assistant>\n identified\n\n<assistant>\n in\n\n<assistant>\n previous\n\n<assistant>\n baseline\n\n<assistant>\n testing\n\n<assistant>\n.\n\n<assistant>\n\n\n"
+        }
+      ],
+      "isGatheringContext": false
+    }
+  ],
+  "mode": "chat",
+  "chatModelTitle": "Qwen 3.5 9B"
+}

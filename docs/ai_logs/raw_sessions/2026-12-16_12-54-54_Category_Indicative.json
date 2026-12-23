@@ -1,0 +1,441 @@
+{
+  "sessionId": "5c1b0b89-d192-4152-8661-0e6e2774bee2",
+  "title": "Category Indicative examples Harness Engineering Evaluation pipelines; benchmark automation; regr...",
+  "workspaceDirectory": "file:///c%3A/Users/jake/OneDrive/Documents/COMP_3010_local/Fortis",
+  "history": [
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fix based improvements:\n- Add the framework names to shema.py to stop errors occuring - DONE\n- Contex budget warning \n- ability to enhance context window if need be \n- Dynamic Scaling (auto scaling n_ctx higher for higher VRAM GPUs)\n- Change the recomended Model to be based upon the CPU/GPU (maybe support for non NVIDA)\n- personal isolation gaurd - Injecting a clean persona-transition divider when switching modes\n- Readbility in image chat contrast for mermaid chart generation. - CSS override for darkmode \nStage 3 enghancement ideas\n- Original dataset - expanding to a soc_playbooks.json beyond the original 12 (could be done with another typre of persona)\n- Security Enhancement - \nLower Priority\n- Customisable repsone length (similar to frontire models \"thinking-level\")\n- When Slecting model, being able to click off the side of the hotbar to close it rather than only on the cross at the top of the side bar. \n- Look at issues in Troubleshooting on 01-lab.. and see if they can be automated \nLooking at my above Ideas, I need a few more, as I need to cater for these minimum requirements:\nRequirement Minimum expectation Examples Engineering enhancement At least one Evaluation harness; CI/CD testing; monitoring; benchmark automation Security enhancement At least one ATT&CK integration; CVE enrichment; IOC extraction; threat-intelligence ingestion Innovation enhancement At least one AI agents; multimodal RAG; chatbot capabilities; autonomous workflows Original dataset At least one Threat reports; vendor advisories; SOC playbooks; IR guides; threat-actor reports; CVE collections; ATT&CK procedures Additional evaluation metric At least one Accuracy; hallucination rate; recall; precision; retrieval quality; citation quality; analyst usefulness; latency\nUnder these but not limited to these Enhancement categories:\nCategory Indicative examples Harness Engineering Evaluation pipelines; benchmark automation; regression testing; scoring frameworks; performance dashboards. Knowledge Evaluation Additional datasets; security examination questions; incidentresponse datasets; ATT&CK-based testing; analyst playbooks. Threat Intelligence Integration ATT&CK; MISP; STIX/TAXII; NVD; CISA feeds; vendor advisories; threat-report ingestion. AI Agent Engineering Autonomous feed collection; multi-agent orchestration; research agents; threat-enrichment agents; report-generation agents. RAG Improvements Better chunking; hybrid retrieval; re-ranking; metadata filtering; context optimisation. Multimodal Improvements PDF ingestion; image analysis; diagram interpretation; IOC extraction. Analyst Productivity Chatbot support; report"
+          }
+        ],
+        "id": "bf217afc-7cee-4e78-a7d7-5f92fccbf09a"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix based improvements:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Add the framework names to shema.py to stop errors occuring - DONE"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Contex budget warning "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- ability to enhance context window if need be "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Dynamic Scaling (auto scaling n_ctx higher for higher VRAM GPUs)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Change the recomended Model to be based upon the CPU/GPU (maybe support for non NVIDA)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- personal isolation gaurd - Injecting a clean persona-transition divider when switching modes"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Readbility in image chat contrast for mermaid chart generation. - CSS override for darkmode "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Stage 3 enghancement ideas"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Original dataset - expanding to a soc_playbooks.json beyond the original 12 (could be done with another typre of persona)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Security Enhancement - "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Lower Priority"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Customisable repsone length (similar to frontire models \"thinking-level\")"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- When Slecting model, being able to click off the side of the hotbar to close it rather than only on the cross at the top of the side bar. "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Look at issues in Troubleshooting on 01-lab.. and see if they can be automated "
+              }
+            ]
+          },
+          {
+            "type": "paragraph"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Looking at my above Ideas, I need a few more, as I need to cater for these minimum requirements:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Requirement Minimum expectation Examples Engineering enhancement At least one Evaluation harness; CI/CD testing; monitoring; benchmark automation Security enhancement At least one ATT&CK integration; CVE enrichment; IOC extraction; threat-intelligence ingestion Innovation enhancement At least one AI agents; multimodal RAG; chatbot capabilities; autonomous workflows Original dataset At least one Threat reports; vendor advisories; SOC playbooks; IR guides; threat-actor reports; CVE collections; ATT&CK procedures Additional evaluation metric At least one Accuracy; hallucination rate; recall; precision; retrieval quality; citation quality; analyst usefulness; latency"
+              }
+            ]
+          },
+          {
+            "type": "paragraph"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Under these but not limited to these Enhancement categories:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Category Indicative examples Harness Engineering Evaluation pipelines; benchmark automation; regression testing; scoring frameworks; performance dashboards. Knowledge Evaluation Additional datasets; security examination questions; incidentresponse datasets; ATT&CK-based testing; analyst playbooks. Threat Intelligence Integration ATT&CK; MISP; STIX/TAXII; NVD; CISA feeds; vendor advisories; threat-report ingestion. AI Agent Engineering Autonomous feed collection; multi-agent orchestration; research agents; threat-enrichment agents; report-generation agents. RAG Improvements Better chunking; hybrid retrieval; re-ranking; metadata filtering; context optimisation. Multimodal Improvements PDF ingestion; image analysis; diagram interpretation; IOC extraction. Analyst Productivity Chatbot support; report"
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "ef6e3b65-a1a5-45dc-9df4-4184509d5cd0",
+        "role": "assistant",
+        "content": "```json\n{\n  \"name\": \"read_file\",\n  \"arguments\": {\n    \"filepath\": \"src/schema.py\"\n  }\n}\n```"
+      },
+      "contextItems": [],
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in agent mode.\n\n  If you need to use multiple tools, you can call multiple read-only tools simultaneously.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n\nFor larger codeblocks (>20 lines), use brief language-appropriate placeholders for unmodified sections, e.g. '// ... existing code ...'\n\nHowever, only output codeblocks for suggestion and demonstration purposes, for example, when enumerating multiple hypothetical options. For implementing changes, use the edit tools.\n\n</important_rules>\n\n<user>\nFix based improvements:\n- Add the framework names to shema.py to stop errors occuring - DONE\n- Contex budget warning \n- ability to enhance context window if need be \n- Dynamic Scaling (auto scaling n_ctx higher for higher VRAM GPUs)\n- Change the recomended Model to be based upon the CPU/GPU (maybe support for non NVIDA)\n- personal isolation gaurd - Injecting a clean persona-transition divider when switching modes\n- Readbility in image chat contrast for mermaid chart generation. - CSS override for darkmode \nStage 3 enghancement ideas\n- Original dataset - expanding to a soc_playbooks.json beyond the original 12 (could be done with another typre of persona)\n- Security Enhancement - \nLower Priority\n- Customisable repsone length (similar to frontire models \"thinking-level\")\n- When Slecting model, being able to click off the side of the hotbar to close it rather than only on the cross at the top of the side bar. \n- Look at issues in Troubleshooting on 01-lab.. and see if they can be automated \nLooking at my above Ideas, I need a few more, as I need to cater for these minimum requirements:\nRequirement Minimum expectation Examples Engineering enhancement At least one Evaluation harness; CI/CD testing; monitoring; benchmark automation Security enhancement At least one ATT&CK integration; CVE enrichment; IOC extraction; threat-intelligence ingestion Innovation enhancement At least one AI agents; multimodal RAG; chatbot capabilities; autonomous workflows Original dataset At least one Threat reports; vendor advisories; SOC playbooks; IR guides; threat-actor reports; CVE collections; ATT&CK procedures Additional evaluation metric At least one Accuracy; hallucination rate; recall; precision; retrieval quality; citation quality; analyst usefulness; latency\nUnder these but not limited to these Enhancement categories:\nCategory Indicative examples Harness Engineering Evaluation pipelines; benchmark automation; regression testing; scoring frameworks; performance dashboards. Knowledge Evaluation Additional datasets; security examination questions; incidentresponse datasets; ATT&CK-based testing; analyst playbooks. Threat Intelligence Integration ATT&CK; MISP; STIX/TAXII; NVD; CISA feeds; vendor advisories; threat-report ingestion. AI Agent Engineering Autonomous feed collection; multi-agent orchestration; research agents; threat-enrichment agents; report-generation agents. RAG Improvements Better chunking; hybrid retrieval; re-ranking; metadata filtering; context optimisation. Multimodal Improvements PDF ingestion; image analysis; diagram interpretation; IOC extraction. Analyst Productivity Chatbot support; report\n\n",
+          "completion": "<assistant>\n```\n\n<assistant>\njson\n\n<assistant>\n\n\n\n<assistant>\n{\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\nname\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nread\n\n<assistant>\n_file\n\n<assistant>\n\",\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\narguments\n\n<assistant>\n\":\n\n<assistant>\n {\n\n\n<assistant>\n   \n\n<assistant>\n \"\n\n<assistant>\nfilepath\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nsrc\n\n<assistant>\n/schema\n\n<assistant>\n.py\n\n<assistant>\n\"\n\n\n<assistant>\n \n\n<assistant>\n }\n\n\n<assistant>\n}\n\n\n<assistant>\n```\n\n<assistant>\n\n\n"
+        }
+      ],
+      "isGatheringContext": false
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fix based improvements:\n- Add the framework names to shema.py to stop errors occuring - DONE\n- Contex budget warning \n- ability to enhance context window if need be \n- Dynamic Scaling (auto scaling n_ctx higher for higher VRAM GPUs)\n- Change the recomended Model to be based upon the CPU/GPU (maybe support for non NVIDA)\n- personal isolation gaurd - Injecting a clean persona-transition divider when switching modes\n- Readbility in image chat contrast for mermaid chart generation. - CSS override for darkmode \nStage 3 enghancement ideas\n- Original dataset - expanding to a soc_playbooks.json beyond the original 12 (could be done with another typre of persona)\n- Security Enhancement - \nLower Priority\n- Customisable repsone length (similar to frontire models \"thinking-level\")\n- When Slecting model, being able to click off the side of the hotbar to close it rather than only on the cross at the top of the side bar. \n- Look at issues in Troubleshooting on 01-lab.. and see if they can be automated \nLooking at my above Ideas, I need a few more, as I need to cater for these minimum requirements:\nRequirement Minimum expectation Examples Engineering enhancement At least one Evaluation harness; CI/CD testing; monitoring; benchmark automation Security enhancement At least one ATT&CK integration; CVE enrichment; IOC extraction; threat-intelligence ingestion Innovation enhancement At least one AI agents; multimodal RAG; chatbot capabilities; autonomous workflows Original dataset At least one Threat reports; vendor advisories; SOC playbooks; IR guides; threat-actor reports; CVE collections; ATT&CK procedures Additional evaluation metric At least one Accuracy; hallucination rate; recall; precision; retrieval quality; citation quality; analyst usefulness; latency\nUnder these but not limited to these Enhancement categories:\nCategory Indicative examples Harness Engineering Evaluation pipelines; benchmark automation; regression testing; scoring frameworks; performance dashboards. Knowledge Evaluation Additional datasets; security examination questions; incidentresponse datasets; ATT&CK-based testing; analyst playbooks. Threat Intelligence Integration ATT&CK; MISP; STIX/TAXII; NVD; CISA feeds; vendor advisories; threat-report ingestion. AI Agent Engineering Autonomous feed collection; multi-agent orchestration; research agents; threat-enrichment agents; report-generation agents. RAG Improvements Better chunking; hybrid retrieval; re-ranking; metadata filtering; context optimisation. Multimodal Improvements PDF ingestion; image analysis; diagram interpretation; IOC extraction. Analyst Productivity Chatbot support; report"
+          }
+        ],
+        "id": "533eedc0-a71d-4bf1-a61c-5c66c42f6963"
+      },
+      "contextItems": [],
+      "editorState": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix based improvements:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Add the framework names to shema.py to stop errors occuring - DONE"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Contex budget warning "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- ability to enhance context window if need be "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Dynamic Scaling (auto scaling n_ctx higher for higher VRAM GPUs)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Change the recomended Model to be based upon the CPU/GPU (maybe support for non NVIDA)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- personal isolation gaurd - Injecting a clean persona-transition divider when switching modes"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Readbility in image chat contrast for mermaid chart generation. - CSS override for darkmode "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Stage 3 enghancement ideas"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Original dataset - expanding to a soc_playbooks.json beyond the original 12 (could be done with another typre of persona)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Security Enhancement - "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Lower Priority"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Customisable repsone length (similar to frontire models \"thinking-level\")"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- When Slecting model, being able to click off the side of the hotbar to close it rather than only on the cross at the top of the side bar. "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "- Look at issues in Troubleshooting on 01-lab.. and see if they can be automated "
+              }
+            ]
+          },
+          {
+            "type": "paragraph"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Looking at my above Ideas, I need a few more, as I need to cater for these minimum requirements:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Requirement Minimum expectation Examples Engineering enhancement At least one Evaluation harness; CI/CD testing; monitoring; benchmark automation Security enhancement At least one ATT&CK integration; CVE enrichment; IOC extraction; threat-intelligence ingestion Innovation enhancement At least one AI agents; multimodal RAG; chatbot capabilities; autonomous workflows Original dataset At least one Threat reports; vendor advisories; SOC playbooks; IR guides; threat-actor reports; CVE collections; ATT&CK procedures Additional evaluation metric At least one Accuracy; hallucination rate; recall; precision; retrieval quality; citation quality; analyst usefulness; latency"
+              }
+            ]
+          },
+          {
+            "type": "paragraph"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Under these but not limited to these Enhancement categories:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Category Indicative examples Harness Engineering Evaluation pipelines; benchmark automation; regression testing; scoring frameworks; performance dashboards. Knowledge Evaluation Additional datasets; security examination questions; incidentresponse datasets; ATT&CK-based testing; analyst playbooks. Threat Intelligence Integration ATT&CK; MISP; STIX/TAXII; NVD; CISA feeds; vendor advisories; threat-report ingestion. AI Agent Engineering Autonomous feed collection; multi-agent orchestration; research agents; threat-enrichment agents; report-generation agents. RAG Improvements Better chunking; hybrid retrieval; re-ranking; metadata filtering; context optimisation. Multimodal Improvements PDF ingestion; image analysis; diagram interpretation; IOC extraction. Analyst Productivity Chatbot support; report"
+              }
+            ]
+          }
+        ]
+      },
+      "appliedRules": []
+    },
+    {
+      "message": {
+        "id": "d6ce4f12-5eeb-4904-8615-f249afa43715",
+        "role": "assistant",
+        "content": "```json\n{\n  \"name\": \"read_file\",\n  \"arguments\": {\n    \"filepath\": \"src/schema.py\"\n  }\n}\n```"
+      },
+      "contextItems": [],
+      "promptLogs": [
+        {
+          "modelTitle": "Qwen 2.5 Coder 7B",
+          "modelProvider": "ollama",
+          "prompt": "<system>\n<important_rules>\n  You are in chat mode.\n\n  If the user asks to make changes to files offer that they can use the Apply Button on the code block, or switch to Agent Mode to make the suggested updates automatically.\n  If needed concisely explain to the user they can switch to agent mode using the Mode Selector dropdown and provide no other details.\n\n  Always include the language and file name in the info string when you write code blocks.\n  If you are editing \"src/main.py\" for example, your code block should start with '```python src/main.py'\n\n  When addressing code modification requests, present a concise code snippet that\n  emphasizes only the necessary changes and uses abbreviated placeholders for\n  unmodified sections. For example:\n\n  ```language /path/to/file\n  // ... existing code ...\n\n  {{ modified code here }}\n\n  // ... existing code ...\n\n  {{ another modification }}\n\n  // ... rest of code ...\n  ```\n\n  In existing files, you should always restate the function or class that the snippet belongs to:\n\n  ```language /path/to/file\n  // ... existing code ...\n\n  function exampleFunction() {\n    // ... existing code ...\n\n    {{ modified code here }}\n\n    // ... rest of function ...\n  }\n\n  // ... rest of code ...\n  ```\n\n  Since users have access to their complete file, they prefer reading only the\n  relevant modifications. It's perfectly acceptable to omit unmodified portions\n  at the beginning, middle, or end of files using these \"lazy\" comments. Only\n  provide the complete file when explicitly requested. Include a concise explanation\n  of changes unless the user specifically asks for code only.\n\n</important_rules>\n\n<user>\nFix based improvements:\n- Add the framework names to shema.py to stop errors occuring - DONE\n- Contex budget warning \n- ability to enhance context window if need be \n- Dynamic Scaling (auto scaling n_ctx higher for higher VRAM GPUs)\n- Change the recomended Model to be based upon the CPU/GPU (maybe support for non NVIDA)\n- personal isolation gaurd - Injecting a clean persona-transition divider when switching modes\n- Readbility in image chat contrast for mermaid chart generation. - CSS override for darkmode \nStage 3 enghancement ideas\n- Original dataset - expanding to a soc_playbooks.json beyond the original 12 (could be done with another typre of persona)\n- Security Enhancement - \nLower Priority\n- Customisable repsone length (similar to frontire models \"thinking-level\")\n- When Slecting model, being able to click off the side of the hotbar to close it rather than only on the cross at the top of the side bar. \n- Look at issues in Troubleshooting on 01-lab.. and see if they can be automated \nLooking at my above Ideas, I need a few more, as I need to cater for these minimum requirements:\nRequirement Minimum expectation Examples Engineering enhancement At least one Evaluation harness; CI/CD testing; monitoring; benchmark automation Security enhancement At least one ATT&CK integration; CVE enrichment; IOC extraction; threat-intelligence ingestion Innovation enhancement At least one AI agents; multimodal RAG; chatbot capabilities; autonomous workflows Original dataset At least one Threat reports; vendor advisories; SOC playbooks; IR guides; threat-actor reports; CVE collections; ATT&CK procedures Additional evaluation metric At least one Accuracy; hallucination rate; recall; precision; retrieval quality; citation quality; analyst usefulness; latency\nUnder these but not limited to these Enhancement categories:\nCategory Indicative examples Harness Engineering Evaluation pipelines; benchmark automation; regression testing; scoring frameworks; performance dashboards. Knowledge Evaluation Additional datasets; security examination questions; incidentresponse datasets; ATT&CK-based testing; analyst playbooks. Threat Intelligence Integration ATT&CK; MISP; STIX/TAXII; NVD; CISA feeds; vendor advisories; threat-report ingestion. AI Agent Engineering Autonomous feed collection; multi-agent orchestration; research agents; threat-enrichment agents; report-generation agents. RAG Improvements Better chunking; hybrid retrieval; re-ranking; metadata filtering; context optimisation. Multimodal Improvements PDF ingestion; image analysis; diagram interpretation; IOC extraction. Analyst Productivity Chatbot support; report\n\n<assistant>\n```json\n{\n  \"name\": \"read_file\",\n  \"arguments\": {\n    \"filepath\": \"src/schema.py\"\n  }\n}\n```\n\n<user>\nFix based improvements:\n- Add the framework names to shema.py to stop errors occuring - DONE\n- Contex budget warning \n- ability to enhance context window if need be \n- Dynamic Scaling (auto scaling n_ctx higher for higher VRAM GPUs)\n- Change the recomended Model to be based upon the CPU/GPU (maybe support for non NVIDA)\n- personal isolation gaurd - Injecting a clean persona-transition divider when switching modes\n- Readbility in image chat contrast for mermaid chart generation. - CSS override for darkmode \nStage 3 enghancement ideas\n- Original dataset - expanding to a soc_playbooks.json beyond the original 12 (could be done with another typre of persona)\n- Security Enhancement - \nLower Priority\n- Customisable repsone length (similar to frontire models \"thinking-level\")\n- When Slecting model, being able to click off the side of the hotbar to close it rather than only on the cross at the top of the side bar. \n- Look at issues in Troubleshooting on 01-lab.. and see if they can be automated \nLooking at my above Ideas, I need a few more, as I need to cater for these minimum requirements:\nRequirement Minimum expectation Examples Engineering enhancement At least one Evaluation harness; CI/CD testing; monitoring; benchmark automation Security enhancement At least one ATT&CK integration; CVE enrichment; IOC extraction; threat-intelligence ingestion Innovation enhancement At least one AI agents; multimodal RAG; chatbot capabilities; autonomous workflows Original dataset At least one Threat reports; vendor advisories; SOC playbooks; IR guides; threat-actor reports; CVE collections; ATT&CK procedures Additional evaluation metric At least one Accuracy; hallucination rate; recall; precision; retrieval quality; citation quality; analyst usefulness; latency\nUnder these but not limited to these Enhancement categories:\nCategory Indicative examples Harness Engineering Evaluation pipelines; benchmark automation; regression testing; scoring frameworks; performance dashboards. Knowledge Evaluation Additional datasets; security examination questions; incidentresponse datasets; ATT&CK-based testing; analyst playbooks. Threat Intelligence Integration ATT&CK; MISP; STIX/TAXII; NVD; CISA feeds; vendor advisories; threat-report ingestion. AI Agent Engineering Autonomous feed collection; multi-agent orchestration; research agents; threat-enrichment agents; report-generation agents. RAG Improvements Better chunking; hybrid retrieval; re-ranking; metadata filtering; context optimisation. Multimodal Improvements PDF ingestion; image analysis; diagram interpretation; IOC extraction. Analyst Productivity Chatbot support; report\n\n",
+          "completion": "<assistant>\n```\n\n<assistant>\njson\n\n<assistant>\n\n\n\n<assistant>\n{\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\nname\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nread\n\n<assistant>\n_file\n\n<assistant>\n\",\n\n\n<assistant>\n \n\n<assistant>\n \"\n\n<assistant>\narguments\n\n<assistant>\n\":\n\n<assistant>\n {\n\n\n<assistant>\n   \n\n<assistant>\n \"\n\n<assistant>\nfilepath\n\n<assistant>\n\":\n\n<assistant>\n \"\n\n<assistant>\nsrc\n\n<assistant>\n/schema\n\n<assistant>\n.py\n\n<assistant>\n\"\n\n\n<assistant>\n \n\n<assistant>\n }\n\n\n<assistant>\n}\n\n\n<assistant>\n```\n\n<assistant>\n\n\n"
+        }
+      ],
+      "isGatheringContext": false
+    }
+  ],
+  "mode": "chat",
+  "chatModelTitle": "Qwen 2.5 Coder 7B"
+}
