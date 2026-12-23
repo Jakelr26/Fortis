@@ -14,6 +14,7 @@ from ..structured import FORMAT_INSTRUCTIONS, REPAIR_INSTRUCTIONS, detect_struct
 from .report import generate_report_result
 from engine import chat, chat_stream
 from core.security_enricher import SecurityEnricher
+from core.triage_workflow import convert_triage_to_escalation
 
 from ..context_guard import ContextGuard
 context_guard = ContextGuard()
@@ -100,8 +101,12 @@ async def chat_endpoint(req: ChatRequest):
     cleaned_messages, meta_data = context_guard.apply_context_guard(messages, enriched_block)
     warning_prfix = ""
     if meta_data.get("dropped_count", 0) > 0 or bool(meta_data.get("pin_warnings")):
-        warning_prfix = f"\n\n /!\\ Context Window Warning /!\\ \n \t {meta_data['dropped_count']} \n \t Low-priority items dropped to make room" \
-                            f"Critical findings (PINs) are preserved."
+        dropped = meta_data.get("dropped_count", 0)
+        warning_prfix = (
+            f"⚠️ **Context Window Notice:** {dropped} older message(s) trimmed to stay within budget. "
+            f"Pinned facts (`[PIN]`) and IOCs are preserved — "
+            f"[Download Fortis_Pinned_Context.md](/chat/export-pins)\n\n"
+        )
 
     final_message = cleaned_messages
     if warning_prfix:
@@ -168,8 +173,13 @@ async def chat_stream_endpoint(req: ChatRequest):
     cleaned_messages, meta_data = context_guard.apply_context_guard(messages, enriched_block)
     warning_prfix = ""
     if meta_data.get("dropped_count", 0) > 0 or bool(meta_data.get("pin_warnings")):
-        warning_prfix = f"\n\n /!\\ Context Window Warning /!\\ \n \t {meta_data['dropped_count']} \n \t Low-priority items dropped to make room" \
-                            f"Critical findings (PINs) are preserved."
+        dropped = meta_data.get("dropped_count", 0)
+        warning_prfix = (
+            f"⚠️ **Context Window Notice:** {dropped} older message(s) trimmed to stay within budget. "
+            f"Pinned facts (`[PIN]`) and IOCs are preserved — "
+            f"[Download Fortis_Pinned_Context.md](/chat/export-pins)\n\n"
+        )
+        
 
     final_message = cleaned_messages
     if warning_prfix:
@@ -190,7 +200,17 @@ async def chat_stream_endpoint(req: ChatRequest):
             chunks += 1
             acc.append(token)
             yield token
-            
+
+        if req.role == "soc_triage":
+            step1_text = "".join(acc)
+            divider = "\n\n---\n\n## Step 2: Management Escalation Brief\n\n"
+            acc.append(divider)
+            yield divider
+            brief_messages = convert_triage_to_escalation(step1_text)
+            async for token in chat_stream(brief_messages):
+                acc.append(token)
+                yield token
+        
         total = time.perf_counter() - t0
         tps = chunks / total if total > 0 else 0
         print(

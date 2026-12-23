@@ -202,7 +202,7 @@ def test_pick_gguf_file_empty_list_raises_runtime_error():
 
 def test_role_presets_exact_keys():
     from core.rag import ROLE_PRESETS
-    assert set(ROLE_PRESETS.keys()) == {"general", "grc", "code", "osint", "cti"}
+    assert set(ROLE_PRESETS.keys()) == {"general", "grc", "code", "osint", "cti", "soc_triage"}
 
 
 def test_grc_preset_mentions_control_ids():
