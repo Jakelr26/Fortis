@@ -1,0 +1,5 @@
+timestamp,run_number,prompt_preview,ttft_seconds,chunks_per_sec,total_time_seconds,chunks_processed,citations_found,valid_citations,citation_validity_pct,hallucination_status,response_length
+2026-12-29T20:52:38,1,What are the OWASP Top 10 risks I should check first in a new web application?,0.359,47.15,11.707,536,0,0,,NONE,2485
+2026-12-29T20:53:24,2,Compare NIST CSF 2.0 functions with CIS Controls v8.1 in a table.,,,45.414,1,8,1,12.5,PARTIAL,8065
+2026-12-29T20:53:33,3,Which finding is highest risk and why?,0.281,47.4,9.502,438,2,2,100.0,VALID,2351
+2026-12-29T20:53:39,4,Give me a structured summary of the findings as a table.,,,6.055,1,1,1,100.0,VALID,1366

@@ -98,14 +98,14 @@ async def chat_endpoint(req: ChatRequest):
         print(enriched_block, flush=True)                    
         messages.append({"role": "system", "content": enriched_block})
 
-    cleaned_messages, meta_data = context_guard.apply_context_guard(messages, enriched_block)
+    cleaned_messages, meta_data = context_guard.apply_context_guard(messages, req.engagement_id, enriched_block)
     warning_prfix = ""
     if meta_data.get("dropped_count", 0) > 0 or bool(meta_data.get("pin_warnings")):
         dropped = meta_data.get("dropped_count", 0)
         warning_prfix = (
             f"⚠️ **Context Window Notice:** {dropped} older message(s) trimmed to stay within budget. "
             f"Pinned facts (`[PIN]`) and IOCs are preserved — "
-            f"[Download Fortis_Pinned_Context.md](/chat/export-pins)\n\n"
+            f"[Download Fortis_Pinned_Context.md](/chat/export-pins?engagement_id={req.engagement_id})\n\n"
         )
 
     final_message = cleaned_messages
@@ -117,9 +117,10 @@ async def chat_endpoint(req: ChatRequest):
     return {"reply": reply}
 
 @router.get("/export-pins")
-async def export_pins_endpoint():
+async def export_pins_endpoint(engagement_id: str):
     """Returns a Markdown file with all pinned context items."""
-    path = context_guard.export_pins()
+    _require_engagement(engagement_id)
+    path = context_guard.export_pins(engagement_id)
     if path:
         # In a real app, read file content and return as text or attachment
         # For now, returning path (or you could read content here)
@@ -170,14 +171,14 @@ async def chat_stream_endpoint(req: ChatRequest):
         print(enriched_block, flush=True)            
         messages.append({"role": "system", "content": enriched_block})
 
-    cleaned_messages, meta_data = context_guard.apply_context_guard(messages, enriched_block)
+    cleaned_messages, meta_data = context_guard.apply_context_guard(messages, req.engagement_id, enriched_block)
     warning_prfix = ""
     if meta_data.get("dropped_count", 0) > 0 or bool(meta_data.get("pin_warnings")):
         dropped = meta_data.get("dropped_count", 0)
         warning_prfix = (
             f"⚠️ **Context Window Notice:** {dropped} older message(s) trimmed to stay within budget. "
             f"Pinned facts (`[PIN]`) and IOCs are preserved — "
-            f"[Download Fortis_Pinned_Context.md](/chat/export-pins)\n\n"
+            f"[Download Fortis_Pinned_Context.md](/chat/export-pins?engagement_id={req.engagement_id})\n\n"
         )
         
 

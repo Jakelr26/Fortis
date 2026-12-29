@@ -32,7 +32,7 @@ class ContextGuard:
         self.output_dir = output_dir
         self.max_prompt_tokens = max_prompt_tokens
         os.makedirs(output_dir, exist_ok=True)
-        self.pinned_items: Dict[str, str] = {}
+        self.pinned_items: Dict[str, Dict[str, str]] = {}
 
     @staticmethod
     def estimate_tokens(text: str) -> int:
@@ -60,7 +60,7 @@ class ContextGuard:
         # Simple deduplication
         return list(set(found))
 
-    def parse_pin_markers(self, text: str) -> Tuple[bool, List[str]]:
+    def parse_pin_markers(self, text: str, pins: Dict[str, str]) -> Tuple[bool, List[str]]:
         """
         Scans text for [PIN](...) markers.
         Returns: (found_pins, list_of_pinned_contents)
@@ -75,7 +75,7 @@ class ContextGuard:
                 # Create a unique key using SHA256 hash of the content
                 pin_key = hashlib.sha256(content_str.encode()).hexdigest()[:16]
                 pinned_contents.append((pin_key, content_str))
-                self.pinned_items[pin_key] = content_str
+                pins[pin_key] = content_str
         return len(pinned_contents) > 0, pinned_contents
 
     def _inject_pin_if_missing(self, content: str) -> str:
@@ -94,22 +94,24 @@ class ContextGuard:
     def apply_context_guard(
         self,
         messages: List[Dict[str, str]],
+        engagement_id: str,
         enriched_block: str = "",
     ) -> Tuple[List[Dict[str, str]], Dict]:
         dropped_count = 0
         pin_warnings: List[str] = []
+        pins = self.pinned_items.setdefault(engagement_id, {})
 
         # Step A: Record [PIN](...) markers and IOCs into self.pinned_items
         for msg in messages:
             content = msg.get("content", "")
-            self.parse_pin_markers(content)
+            self.parse_pin_markers(content, pins)
             if msg.get("role") != "system" and self._extract_iocs(content):
                 pin_key = hashlib.sha256(content.encode()).hexdigest()[:16]
-                self.pinned_items[pin_key] = content.strip()
+                pins[pin_key] = content.strip()
 
         if enriched_block and "Total Indicators Found: 0" not in enriched_block:
             pin_key = hashlib.sha256(enriched_block.encode()).hexdigest()[:16]
-            self.pinned_items[pin_key] = enriched_block.strip()
+            pins[pin_key] = enriched_block.strip()
 
         # Already under budget — return immediately
         if self.estimate_tokens_for_messages(messages) <= self.max_prompt_tokens:
@@ -147,16 +149,17 @@ class ContextGuard:
             "pin_warnings": pin_warnings,
         }
 
-    def export_pins(self) -> Optional[str]:
+    def export_pins(self, engagement_id: str) -> Optional[str]:
         """Generates a Markdown file with all pinned items."""
-        if not self.pinned_items:
+        pins = self.pinned_items.get(engagement_id)
+        if not pins:            
             return None
             
-        filename = "Fortis_Pinned_Context.md"
+        filename = "Fortis_Pinned_Context_{engagement_id}.md"
         filepath = os.path.join(self.output_dir, filename)
         
         md_content = "# Fortis Pinned Context Export\n\n"
-        for k, v in self.pinned_items.items():
+        for k, v in pins.items():
             md_content += f"\n### Pin ID: {k}\n\n```\n{v}\n```\n---\n"
         
         with open(filepath, "w", encoding="utf-8") as f:

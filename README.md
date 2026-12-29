@@ -1,7 +1,80 @@
 <img width="410" height="153" alt="ChatGPT Image Sep 21, 2026, 07_58_18 AM" src="https://github.com/user-attachments/assets/8c417fd3-1622-4879-a2e4-f0bfe9040d3e" />
 
+# Fortis Enhancement Project (COMP3010)
+
+A fork of Fortis, a fully local AI cybersecurity adviser, stabilised and extended for Security Operations Centre (SOC) work.
+
+**Report:** [report.pdf](report.pdf)
+**Video:** link to follow
+
+## Who it is for
+| Role | How Fortis helps |
+|---|---|
+| Tier 1 / Tier 2 analyst | Extracts indicators, retrieves playbook actions, drafts triage |
+| SOC lead / manager | Turns a triage report into an escalation brief |
+| Team maintaining the tool | Benchmarks latency and citation validity |
+
+All outputs are drafts and need analyst review.
 
 
+## What I added
+| Enhancement | What it does | Where |
+|---|---|---|
+| SOC playbooks (original dataset) | 39 MITRE ATT&CK-based playbooks | `core/frameworks/soc_playbooks.json` |
+| Indicator enrichment (security) | Extracts IPs, domains, hashes, CVEs and ATT&CK IDs | `core/security_enricher.py` |
+| Evaluation harness (engineering) | Times replies and saves results to CSV | `scripts/eval_harness.py` |
+| Citation validity (metric) | Checks cited IDs against the local frameworks | `scripts/eval_harness.py` |
+| Context guard (engineering) | Trims history, with pins stored per engagement | `core/context_guard.py` |
+| SOC triage (innovation) | Two-step triage and escalation | `core/triage_workflow.py` |
+
+---
+
+## Setup
+Tested on Windows with Python 3.13.1, an i7-14700HX, an RTX 4060 (8 GB) and 16 GB RAM.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1
+```
+
+Then choose a model under **Model**, create an engagement and start chatting.
+
+## Using the new features
+- **SOC triage:** select `SOC Triage` in the mode menu and paste an alert.
+- **Pinning:** type `[PIN](key fact)`, then use **Export Pins**.
+- **Benchmark:** with Fortis running, `.\.venv\Scripts\python.exe scripts\eval_harness.py`
+- **Tests:** `.\.venv\Scripts\python.exe -m pytest desktop/tests/`
+
+If you edit the playbooks, close Fortis and reload them:
+```powershell
+.\.venv\Scripts\python.exe -c "import json; from core.vectorstore import seed_framework_chunks as s; s('SOC_PLAYBOOKS', json.load(open('core/frameworks/soc_playbooks.json', encoding='utf-8')), force=True)"
+```
+
+---
+
+## Deployment fixes
+| Problem | Fix |
+|---|---|
+| Setup failed uninstalling a missing package | Check it is installed first |
+| GPU not used | Fixed CUDA DLL loading |
+| "Network error" on every reply | Pinned `llama_cpp_python` to 0.3.34 |
+| Tests leaked model files into app data | Tests use a temporary directory |
+| Report export rejected some frameworks | Extended the schema's framework list |
+
+## Known limitations
+- Table and diagram replies are not streamed, so have no TTFT.
+- Citation checks confirm an ID exists, not that it is relevant.
+- Enrichment only matches explicit IDs and patterns.
+- CVE details are not verified.
+- Pins are lost on restart.
+- SOC triage can cite irrelevant playbooks and miss containment steps.
+
+## AI use
+Logs from the open-source model are in `docs/ai_logs`. Claude (proprietary) was used at final review to find defects and provide fix code.
+
+---
+
+
+# Original README.md for Fortis:
 # AI Cybersecurity Advisor — Desktop (Fortis)
 
 A fully local cybersecurity advisory **desktop app**. Upload any document

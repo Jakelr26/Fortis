@@ -233,7 +233,7 @@
   {
     "id": "PB-TA0011",
     "title": "Command and Control",
-    "text": "The adversary is trying to communicate with compromised systems. C2 techniques include application layer protocols and ingress tool transfer. \n\n- Attack: Adversaries establish persistent channels (HTTP/HTTPS, DNS) to receive commands and exfiltrate data.\n- Triage & Contain: Detect beaconing behavior; analyze TLS certificate validity for known bad issuers;\n- Eradicate & Recover: Block C2 domains/IPs at the firewall; scrub browser history and proxy logs; escalate GRC for network architecture review.",
+    "text": "The adversary is trying to communicate with compromised systems. C2 techniques include application layer protocols and ingress tool transfer. \n\n- Attack: Adversaries establish persistent channels (HTTP/HTTPS, DNS) to receive commands and exfiltrate data.\n- Triage & Contain: Detect beaconing behavior; analyze TLS certificate validity for known bad issuers;\n- Eradicate & Recover: Block C2 domains/IPs at the firewall; preserve browser history and proxy logs for forensic review; escalate GRC for network architecture review.",
     "version": "MITRE ATT&CK v15.1 / SOC Playbooks v1.0",
     "source_url": "https://attack.mitre.org/tactics/TA0011/"
   },

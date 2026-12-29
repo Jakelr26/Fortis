@@ -257,8 +257,7 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18
     </div>
     <div id="context-guard-bar" style="display:flex; justify-content:space-between; font-size:0.75rem; opacity:0.75; margin-top:4px; padding:0 4px;">
       <span>Context Guard active · Click the pin icon or type <code>[PIN](...)</code> to protect key details</span>
-      <a href="/chat/export-pins" target="_blank" style="color:inherit; text-decoration:underline;">Export Pins (.md)</a>
-    </div>
+    <a href="#" onclick="this.href='/chat/export-pins?engagement_id='+encodeURIComponent(activeId)" target="_blank" style="color:inherit; text-decoration:underline;">Export Pins (.md)</a>    </div>
     <div id="report-progress" role="status" aria-live="polite">
       <div class="rp-row"><span id="report-progress-stage"></span><span id="report-progress-count"></span></div>
       <div id="report-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>

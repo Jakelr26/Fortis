@@ -38,10 +38,8 @@ TEST_PROMPTS = [
     "Give me a structured summary of the findings as a table."
 ]
 
-# Regex to parse metrics from chat.py stdout (must be in Fortis logs or passed via API response metadata)
 LOG_FILE_PATTERN = r"TTFT=(\d+\.?\d*)s.*Chunks=(\d+)\.?.*~([0-9.]+) tok/s.*Total=(\d+\.?\d*)s"
 
-# Output paths
 OUTPUT_CSV = os.path.join(SCRIPT_DIR, f"eval_results{datetime.now().strftime('%Y%m%d')}.csv")
 LOG_FILE_PATTERN_PATH = os.path.join(CORE_DIR, "logs", "benchmark_stream.txt")
 
@@ -60,41 +58,42 @@ def parse_metrics_from_log(log_text: str) -> Optional[Dict]:
     return None
 
 def fetch_stream_response(prompt: str, engagement_id: str) -> Optional[Dict]:
-    """
-    Makes a request to Fortis Chat API and returns the stream response.
-    In a real streaming scenario, you would iterate `async for token` but 
-    for benchmarking we collect the full text or last N tokens to calculate TPS/TTFT.
-    """
+    """Stream one reply from Fortis and time it as it arrives."""
+    payload = {"engagement_id": engagement_id, "message": prompt,
+               "history": [], "role": "General"}
+    parts, ttft, chunks = [], None, 0
     try:
-        payload = {
-            "engagement_id": engagement_id,  
-            "message": prompt,
-            "history": [],
-            "role": "General",
-        }
-        
-        response = requests.post(FORTIS_CHAT_URL, json=payload, timeout=300)
-        
-        if response.status_code != 200:
-            print(f"[WARN] API returned status {response.status_code}: {response.text[:100]}")
-            return None
-            
-        # Read full content (or stream chunks and sum bytes for TPS)
-        # Since 'stream': True, we usually get a generator. 
-        # For this harness, assuming we aggregate the final response for metrics calculation:
-        response_text = response.text
-        
-        # If the server prints metrics to stdout/log alongside the JSON response,
-        # we might need to fetch the logs file concurrently. 
-        # Alternatively, if FastAPI returns metrics in JSON metadata, parse here.
-        
-        return {
-            "text": response_text,
-            "status_code": response.status_code
-        }
+        t0 = time.perf_counter()
+        with requests.post(FORTIS_CHAT_URL, json=payload, stream=True, timeout=300) as response:
+            if response.status_code != 200:
+                print(f"[WARN] API returned status {response.status_code}: {response.text[:100]}")
+                return None
+            response.encoding = "utf-8"
+            for piece in response.iter_content(chunk_size=None, decode_unicode=True):
+                if not piece:
+                    continue
+                parts.append(piece)
+                # The context-trim notice is not model output, so don't time it
+                if piece.startswith("\u26a0"):
+                    continue
+                if ttft is None:
+                    ttft = time.perf_counter() - t0
+                chunks += 1
+        total = time.perf_counter() - t0
     except Exception as e:
         print(f"[ERROR] API Request failed: {e}")
         return None
+
+    # A reply that arrives in one piece was not streamed: no real TTFT or rate
+    streamed = chunks > 1
+    gen_time = total - ttft if streamed else 0
+    return {
+        "text": "".join(parts),
+        "ttft": ttft if streamed else None,
+        "chunks": chunks,
+        "cps": (chunks - 1) / gen_time if gen_time > 0 else None,
+        "total": total,
+    }
 
 def extract_citations(text: str) -> List[str]:
     """Extracts potential framework citations (IDs, names, or standard patterns)."""
@@ -188,9 +187,7 @@ def run_evaluation():
     try:
         for i, prompt in enumerate(TEST_PROMPTS):
             print(f"\n[Run {i+1}] Testing prompt: {prompt}")
-            
-            start_time = datetime.now()
-            
+                        
             # Call the Fortis Chat Endpoint
             response_data = fetch_stream_response(prompt, engagement_id=engagement_id)
             
@@ -201,7 +198,7 @@ def run_evaluation():
                     "run_number": i+1,
                     "prompt_preview": prompt[:80],
                     "ttft_seconds": None,
-                    "tps_tok_per_sec": None,
+                    "chunks_per_sec": None,
                     "total_time_seconds": None,
                     "chunks_processed": 0,
                     "citations_found": 0,
@@ -212,44 +209,36 @@ def run_evaluation():
                 continue
                 
             response_text = response_data["text"]
+            ttft = response_data["ttft"]
+            cps = response_data["cps"]
+            chunks = response_data["chunks"]
+            total_seconds = response_data["total"]
             
-            # Calculate Timing Metrics (Approximate based on start_time and endpoint behavior)
-            # NOTE: For precise TTFT/TPS, the server usually emits these as JSON metadata 
-            # or prints to stdout. If relying solely on time.time() difference between request and final chunk:
-            end_time = datetime.now()
-            total_seconds = (end_time - start_time).total_seconds()
-            
-            # Estimate chunks/TTFT from text length if server didn't provide explicit metrics
-            avg_token_length = 4.5 
-            tokens_approx = len(response_text) / avg_token_length
-            
-            ttft = float(total_seconds) # Simplified: assume TTFT ~= Total for this benchmark unless metadata available
-            tps = tokens_approx / total_seconds if total_seconds > 0 else 0
-            chunks = int(tokens_approx / 2) # Rough approximation based on model context window usage
-            
-            metrics_dict = {
-                "ttft": ttft,
-                "chunks": chunks,
-                "tps": tps,
-                "total_time": total_seconds
-            }
             
             # --- Citation Validation ---
             valid_cnt, total_cit = validate_citations(response_text, known_ids)
             
-            is_hallucinated = total_cit > 0 and valid_cnt == 0
-            citation_status = "VALID" if valid_cnt > 0 else ("HALLUCINATED/UNKNOWN" if total_cit > 0 else "NONE")
-            
+            validity_pct = round(100 * valid_cnt / total_cit, 1) if total_cit else None
+            if total_cit == 0:
+                citation_status = "NONE"
+            elif valid_cnt == total_cit:
+                citation_status = "VALID"
+            elif valid_cnt > 0:
+                citation_status = "PARTIAL"
+            else:
+                citation_status = "HALLUCINATED/UNKNOWN"
+
             row = {
                 "timestamp": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
                 "run_number": i+1,
                 "prompt_preview": prompt[:80],
-                "ttft_seconds": round(ttft, 3),
-                "tps_tok_per_sec": round(tps, 2),
+                "ttft_seconds": round(ttft, 3) if ttft is not None else None,
+                "chunks_per_sec": round(cps, 2) if cps is not None else None,
                 "total_time_seconds": round(total_seconds, 3),
                 "chunks_processed": chunks,
                 "citations_found": total_cit,
                 "valid_citations": valid_cnt,
+                "citation_validity_pct": validity_pct,
                 "hallucination_status": citation_status,
                 "response_length": len(response_text)
             }
@@ -259,10 +248,16 @@ def run_evaluation():
     finally:
         store.delete_engagement(engagement_id=engagement_id)
         print(f"Temp engagement deleted {engagement_id}")
+
+    
+    found = sum(r["citations_found"] for r in results)
+    valid = sum(r["valid_citations"] for r in results)
+    if found:
+        print(f"[*] Overall citation validity: {valid}/{found} ({100 * valid / found:.1f}%)")
     
     # 3. Write to CSV
-    fieldnames = ["timestamp", "run_number", "prompt_preview", "ttft_seconds", "tps_tok_per_sec", 
-                   "total_time_seconds", "chunks_processed", "citations_found", "valid_citations", "hallucination_status", "response_length"]
+    fieldnames = ["timestamp", "run_number", "prompt_preview", "ttft_seconds", "chunks_per_sec", 
+                   "total_time_seconds", "chunks_processed", "citations_found", "valid_citations", "citation_validity_pct", "hallucination_status", "response_length"]
     
     file_exists = os.path.exists(OUTPUT_CSV) and os.path.getsize(OUTPUT_CSV) > 0
 
