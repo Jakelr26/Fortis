@@ -69,7 +69,7 @@ If you edit the playbooks, close Fortis and reload them:
 - SOC triage can cite irrelevant playbooks and miss containment steps.
 
 ## AI use
-Logs from the open-source model are in `docs/ai_logs`. Claude (proprietary) was used at final review to find defects and provide fix code.
+Logs from the open-source model are in `docs/ai_logs`.
 
 ---
 
